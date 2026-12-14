@@ -1,3 +1,4 @@
+import { denyUnless } from '@/lib/auth'
 import { logError } from '@/lib/logger'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
@@ -5,6 +6,9 @@ import prisma from '@/lib/db'
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
+    const denied = await denyUnless()
+    if (denied) return denied
+
     try {
         const { searchParams } = new URL(request.url)
         const type = searchParams.get('type')

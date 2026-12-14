@@ -1,23 +1,16 @@
 import { cookies } from 'next/headers'
-import jwt from 'jsonwebtoken'
-
-const JWT_SECRET = process.env.JWT_SECRET || 'secret_v2' // Rotated to force re-login
+import { NextResponse } from 'next/server'
+import { verifySession, type SessionUser } from '@/lib/jwt'
 
 export async function getCurrentUser() {
     const cookieStore = await cookies()
-    const session = cookieStore.get('auth')
+    return verifySession(cookieStore.get('auth')?.value)
+}
 
-    if (!session) return null
-
-    try {
-        const decoded = jwt.verify(session.value, JWT_SECRET) as {
-            userId: string
-            role: string
-            name?: string
-            department: string
-        }
-        return decoded
-    } catch (error) {
-        return null
-    }
+/** Devuelve la respuesta de rechazo, o null si el usuario puede continuar. */
+export async function denyUnless(role?: SessionUser['role']) {
+    const user = await getCurrentUser()
+    if (!user) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
+    if (role && user.role !== role) return NextResponse.json({ error: 'Sin permiso' }, { status: 403 })
+    return null
 }

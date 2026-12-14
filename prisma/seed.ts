@@ -3,13 +3,19 @@ import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
+function seedPassword(key: string) {
+    const value = process.env[key]
+    if (!value) throw new Error(`Falta ${key} en .env`)
+    return value
+}
+
 async function main() {
     console.log('Seeding database...')
 
     // Users
     // Users
     // 1) SISTEMAS
-    const sistemasPassword = await bcrypt.hash('Sistemas123', 12)
+    const sistemasPassword = await bcrypt.hash(seedPassword('SEED_SISTEMAS_PASSWORD'), 12)
     await prisma.user.upsert({
         where: { email: 'sistemas@clinicaieq.com' },
         update: {
@@ -25,7 +31,7 @@ async function main() {
     })
 
     // 2) PRESIDENCIA
-    const presidenciaPassword = await bcrypt.hash('IEQ*2026*', 12)
+    const presidenciaPassword = await bcrypt.hash(seedPassword('SEED_PRESIDENCIA_PASSWORD'), 12)
     await prisma.user.upsert({
         where: { email: 'presidencia@clinicaieq.com' },
         update: {
@@ -41,7 +47,7 @@ async function main() {
     })
 
     // 3) GERENCIA GENERAL
-    const gerenciaPassword = await bcrypt.hash('Gerencia*2026*', 12)
+    const gerenciaPassword = await bcrypt.hash(seedPassword('SEED_GERENCIA_PASSWORD'), 12)
     await prisma.user.upsert({
         where: { email: 'gerencia_general@clinicaieq.com' },
         update: {

@@ -2,12 +2,15 @@ import { logError } from '@/lib/logger'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
 import { createPurchaseRequestSchema } from '@/lib/validators'
-import { getCurrentUser } from '@/lib/auth'
+import { getCurrentUser, denyUnless } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
 // GET /api/purchases
 export async function GET(request: Request) {
+    const denied = await denyUnless()
+    if (denied) return denied
+
     try {
         const { searchParams } = new URL(request.url)
         const type = searchParams.get('type')

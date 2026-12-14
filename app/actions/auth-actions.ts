@@ -1,11 +1,10 @@
 'use server'
 
 import prisma from '@/lib/db'
+import { getJwtSecret } from '@/lib/jwt'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { cookies } from 'next/headers'
-
-const JWT_SECRET = process.env.JWT_SECRET
 
 export type LoginActionState = {
   success?: boolean
@@ -21,13 +20,6 @@ export async function loginAction(
 
   if (!email || !password) {
     return { error: 'Email y contraseña requeridos.' }
-  }
-
-  // Strict check for JWT secret in production
-  const secret = JWT_SECRET || (process.env.NODE_ENV === 'production' ? null : 'secret_v2')
-  if (!secret) {
-    console.error('CRITICAL: JWT_SECRET environment variable is missing!')
-    return { error: 'Error interno del servidor. Por favor contacte soporte.' }
   }
 
   try {
@@ -51,7 +43,7 @@ export async function loginAction(
         name: user.name,
         department: user.department,
       },
-      secret,
+      getJwtSecret(),
       { expiresIn: '7d' }
     )
 

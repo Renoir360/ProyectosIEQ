@@ -1,40 +1,38 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { verifySession } from '@/lib/jwt'
 
 export function proxy(request: NextRequest) {
-    // Check for auth cookie
-    const session = request.cookies.get('auth')?.value
+    const { pathname } = request.nextUrl
+    const user = verifySession(request.cookies.get('auth')?.value)
 
-    const isLoginPage = request.nextUrl.pathname === '/login'
+    if (pathname.startsWith('/api/')) {
+        if (pathname.startsWith('/api/auth/')) return NextResponse.next()
+        if (!user) return NextResponse.json({ error: 'No autenticado' }, { status: 401 })
 
-    // Exclude static files, api routes, and public assets from checks if needed
-    // For now, we protect everything except /login as per instructions (implicit)
-    // Actually user said: "if (!session && !request.nextUrl.pathname.startsWith('/login'))"
-    // We should probably check specific exclusions to avoid breaking stuff like /api/auth/login
-
-    // Allow access to API routes related to auth without session if needed (e.g. login)
-    if (request.nextUrl.pathname.startsWith('/api/auth')) {
+        // Escribir es de Sistemas; Presidencia solo cambia el estado de una compra
+        const isRead = request.method === 'GET' || request.method === 'HEAD'
+        const isPurchaseDecision = request.method === 'PATCH' && /^\/api\/purchases\/[^/]+$/.test(pathname)
+        if (!isRead && !isPurchaseDecision && user.role !== 'SISTEMAS') {
+            return NextResponse.json({ error: 'Sin permiso' }, { status: 403 })
+        }
         return NextResponse.next()
     }
 
-    // Also exclude static files/Next.js internals usually
-    if (request.nextUrl.pathname.startsWith('/_next') ||
-        request.nextUrl.pathname.startsWith('/static') ||
-        request.nextUrl.pathname.includes('.')) { // Simple check for files
-        return NextResponse.next()
+    if (pathname === '/login') {
+        return user ? NextResponse.redirect(new URL('/dashboard', request.url)) : NextResponse.next()
     }
 
-    if (!session && !isLoginPage) {
-        return NextResponse.redirect(new URL('/login', request.url))
-    }
-
-    if (session && isLoginPage) {
-        return NextResponse.redirect(new URL('/dashboard', request.url))
+    if (!user) {
+        const response = NextResponse.redirect(new URL('/login', request.url))
+        response.cookies.delete('auth')
+        return response
     }
 
     return NextResponse.next()
 }
 
 export const config = {
-    matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+    // Todo salvo estáticos de Next y archivos de /public
+    matcher: ['/api/:path*', '/((?!_next/static|_next/image|.*\\.(?:png|jpg|jpeg|svg|ico|webp)$).*)'],
 }

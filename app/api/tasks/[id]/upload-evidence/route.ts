@@ -2,9 +2,12 @@ import { logError } from '@/lib/logger'
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/db'
 import { supabase } from '@/lib/supabase'
-import { getCurrentUser } from '@/lib/auth'
+import { getCurrentUser, denyUnless } from '@/lib/auth'
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const denied = await denyUnless('SISTEMAS')
+    if (denied) return denied
+
     try {
         const { id: taskId } = await params
         const user = await getCurrentUser()

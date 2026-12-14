@@ -1,11 +1,10 @@
 import { logError } from '@/lib/logger'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
+import { getJwtSecret } from '@/lib/jwt'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { cookies } from 'next/headers'
-
-const JWT_SECRET = process.env.JWT_SECRET || 'secret_v2'
 
 const loginAttempts = new Map<string, { count: number; lastAttempt: number }>()
 const MAX_ATTEMPTS = 5
@@ -66,7 +65,7 @@ export async function POST(request: Request) {
                 name: user.name,
                 department: user.department
             },
-            JWT_SECRET,
+            getJwtSecret(),
             { expiresIn: '7d' }
         )
 

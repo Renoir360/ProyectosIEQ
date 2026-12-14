@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import prisma from '@/lib/db'
 import { updateProjectSchema } from '@/lib/validators'
-import { getCurrentUser } from '@/lib/auth'
+import { getCurrentUser, denyUnless } from '@/lib/auth'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,6 +12,9 @@ export async function GET(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
+    const denied = await denyUnless()
+    if (denied) return denied
+
     try {
         const { id } = await params
         const project = await prisma.project.findUnique({

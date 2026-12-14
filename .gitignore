@@ -53,3 +53,6 @@ next-env.d.ts
 # Playwright
 /playwright-report/
 /test-results/
+
+# plantilla sin valores
+!.env.example

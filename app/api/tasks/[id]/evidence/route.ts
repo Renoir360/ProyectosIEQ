@@ -1,3 +1,4 @@
+import { denyUnless } from '@/lib/auth'
 import { logError } from '@/lib/logger'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
@@ -9,6 +10,9 @@ export async function POST(
     request: Request,
     { params }: { params: Promise<{ id: string }> } // taskId
 ) {
+    const denied = await denyUnless('SISTEMAS')
+    if (denied) return denied
+
     try {
         const { id: taskId } = await params
         const body = await request.json()

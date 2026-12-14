@@ -1,7 +1,7 @@
 import { logError } from '@/lib/logger'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
-import { getCurrentUser } from '@/lib/auth'
+import { getCurrentUser, denyUnless } from '@/lib/auth'
 import { TASK_STATUS_LABEL } from '@/lib/status'
 
 const TaskStatus = {
@@ -18,6 +18,9 @@ const TaskPriority = {
 } as const
 
 export async function GET() {
+    const denied = await denyUnless()
+    if (denied) return denied
+
     try {
         const user = await getCurrentUser()
         const where = {}

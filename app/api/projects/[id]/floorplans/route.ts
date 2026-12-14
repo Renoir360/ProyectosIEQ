@@ -1,9 +1,13 @@
+import { denyUnless } from '@/lib/auth'
 import { logError } from '@/lib/logger'
 
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/db'
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const denied = await denyUnless()
+    if (denied) return denied
+
     const { id } = await params
     const floorplans = await prisma.floorplan.findMany({
         where: { projectId: id },
@@ -13,6 +17,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const denied = await denyUnless('SISTEMAS')
+    if (denied) return denied
+
     try {
         const { id: projectId } = await params
         const { name, imageUrl, notes } = await req.json()
@@ -45,6 +52,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 }
 
 export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const denied = await denyUnless('SISTEMAS')
+    if (denied) return denied
+
     try {
         const { id: projectId } = await params
         const { floorplanId } = await req.json()

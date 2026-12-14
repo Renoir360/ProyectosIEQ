@@ -3,12 +3,15 @@ import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
 import { Prisma } from '@prisma/client'
 import { createTaskSchema } from '@/lib/validators'
-import { getCurrentUser } from '@/lib/auth'
+import { getCurrentUser, denyUnless } from '@/lib/auth'
 import { TaskStatus } from '@/lib/status'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
+    const denied = await denyUnless()
+    if (denied) return denied
+
     try {
         const { searchParams } = new URL(request.url)
         const projectId = searchParams.get('projectId')

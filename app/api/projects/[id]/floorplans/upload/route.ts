@@ -1,8 +1,12 @@
+import { denyUnless } from '@/lib/auth'
 import { logError } from '@/lib/logger'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const denied = await denyUnless('SISTEMAS')
+    if (denied) return denied
+
     try {
         const { id: projectId } = await params
         const formData = await req.formData()
