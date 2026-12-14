@@ -62,7 +62,6 @@ export type TaskWithEvidence = {
     projectId: string
 }
 
-import { motion } from 'framer-motion'
 
 export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvidence[], areas?: { id: string; name: string }[], userRole?: string }) {
     const router = useRouter()
@@ -181,7 +180,7 @@ export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvide
 
     return (
         <>
-            <div className="glass-card rounded-xl shadow-md transition-all overflow-hidden border-none text-slate-800">
+            <div className="glass-card rounded-xl shadow-md transition overflow-hidden border-none text-slate-800">
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -194,29 +193,22 @@ export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvide
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {tasks.map((task, index) => (
-                            <motion.tr
-                                key={task.id}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.05, duration: 0.3 }}
-                                whileHover={{ backgroundColor: "rgba(255, 255, 255, 0.3)", x: 4 }}
-                                className="border-b transition-colors"
-                            >
+                        {tasks.map((task) => (
+                            <TableRow key={task.id}>
                                 <TableCell>
                                     <div className="font-medium">{task.title}</div>
                                     <div className="text-xs text-slate-500 line-clamp-2 mt-0.5">
                                         {task.summary || 'Sin resumen'}
                                     </div>
                                     {task.dependencyNotes && (
-                                        <div className="text-[10px] text-amber-600 flex items-center mt-1 font-medium bg-amber-50 px-1.5 py-0.5 rounded w-fit">
+                                        <div className="text-xs text-amber-600 flex items-center mt-1 font-medium bg-amber-50 px-1.5 py-0.5 rounded w-fit">
                                             <StickyNote className="h-3 w-3 mr-1" />
                                             Pendiente
                                         </div>
                                     )}
                                 </TableCell>
                                 <TableCell>
-                                    <Badge variant="outline" className={`${TASK_PRIORITY_COLOR[task.priority]} text-[10px] px-2 py-0`}>
+                                    <Badge variant="outline" className={`${TASK_PRIORITY_COLOR[task.priority]} text-xs px-2 py-0`}>
                                         {TASK_PRIORITY_LABEL[task.priority]}
                                     </Badge>
                                 </TableCell>
@@ -226,7 +218,7 @@ export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvide
                                         onValueChange={(val) => handleStatusChange(task.id, val)}
                                         defaultValue={task.status}
                                     >
-                                        <SelectTrigger className={`w-[140px] h-9 text-white text-[11px] font-bold uppercase tracking-wider rounded-full border-none shadow-sm ${TASK_STATUS_COLOR[task.status]} transition-all hover:scale-105 active:scale-95`}>
+                                        <SelectTrigger className={`w-[140px] h-9 text-xs font-bold uppercase tracking-wider rounded-full border-none shadow-sm ${TASK_STATUS_COLOR[task.status]}`}>
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -303,7 +295,7 @@ export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvide
                                                                             <span className="flex-1 font-medium text-slate-700">{e.notes}</span>
                                                                         )}
                                                                         {e.uploadedBy && (
-                                                                            <Badge variant="outline" className="text-[9px] text-slate-400">
+                                                                            <Badge variant="outline" className="text-xs text-slate-400">
                                                                                 {e.uploadedBy}
                                                                             </Badge>
                                                                         )}
@@ -311,7 +303,7 @@ export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvide
                                                                     {e.type === 'PHOTO' && e.url && (
                                                                         <div className="mt-1 h-24 w-fit overflow-hidden rounded border bg-slate-50">
                                                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                                            <img src={e.url} alt="Evidencia física" className="h-full object-contain mx-auto max-h-[90px]" />
+                                                                            <img src={e.url} alt="Evidencia física" loading="lazy" width={160} height={90} className="h-full object-contain mx-auto max-h-[90px]" />
                                                                         </div>
                                                                     )}
                                                                 </div>
@@ -327,7 +319,7 @@ export function TaskList({ tasks, areas = [], userRole }: { tasks: TaskWithEvide
                                         </Dialog>
                                     </div>
                                 </TableCell>
-                            </motion.tr>
+                            </TableRow>
                         ))}
                     </TableBody>
                 </Table>

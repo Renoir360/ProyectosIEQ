@@ -112,7 +112,7 @@ export function StatusChart({ data }: { data: StatusData[] }) {
                             y="58%"
                             textAnchor="middle"
                             dominantBaseline="middle"
-                            className="fill-slate-400 text-[10px] uppercase tracking-wider font-semibold"
+                            className="fill-slate-400 text-xs uppercase tracking-wider font-semibold"
                         >
                             Total Tareas
                         </text>
@@ -121,7 +121,7 @@ export function StatusChart({ data }: { data: StatusData[] }) {
             </div>
             <div className="px-6 pb-6 pt-0 grid grid-cols-2 gap-2">
                 {data.map((item, i) => (
-                    <div key={i} className="flex items-center gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                    <div key={i} className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
                         <div className="w-2.5 h-2.5 rounded-full" style={{ background: item.fill }} />
                         <span className="truncate">{item.name}</span>
                         <span className="ml-auto text-slate-400 font-normal">{item.value}</span>

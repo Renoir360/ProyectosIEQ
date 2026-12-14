@@ -227,7 +227,7 @@ export function TaskDetailDialog({ task, onUpdate, areas, readOnly }: TaskDetail
                     {/* Summary Section & Acceptance Criteria */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-3 p-5 bg-slate-50 border border-slate-200 rounded-xl shadow-sm">
-                            <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
+                            <Label className="text-xs font-black uppercase text-slate-400 tracking-widest flex items-center gap-2">
                                 <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                                 Resumen Ejecutivo
                             </Label>
@@ -247,7 +247,7 @@ export function TaskDetailDialog({ task, onUpdate, areas, readOnly }: TaskDetail
                         </div>
 
                         <div className="space-y-3 p-5 bg-green-50/30 border border-green-100 rounded-xl shadow-sm">
-                            <Label className="text-[10px] font-black uppercase text-green-600 tracking-widest flex items-center gap-2">
+                            <Label className="text-xs font-black uppercase text-green-600 tracking-widest flex items-center gap-2">
                                 <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
                                 Criterios de Aceptación
                             </Label>

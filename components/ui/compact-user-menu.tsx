@@ -24,10 +24,16 @@ export function CompactUserMenu({ userName }: CompactUserMenuProps) {
             }
         }
 
+        function handleKey(event: KeyboardEvent) {
+            if (event.key === 'Escape') setIsOpen(false)
+        }
+
         if (isOpen) {
             document.addEventListener('mousedown', handleClickOutside)
+            document.addEventListener('keydown', handleKey)
             return () => {
                 document.removeEventListener('mousedown', handleClickOutside)
+                document.removeEventListener('keydown', handleKey)
             }
         }
     }, [isOpen])
@@ -51,15 +57,17 @@ export function CompactUserMenu({ userName }: CompactUserMenuProps) {
             <Button
                 variant="ghost"
                 size="icon"
+                aria-label={`Menú de ${userName}`}
+                aria-expanded={isOpen}
                 onClick={() => setIsOpen(!isOpen)}
-                className="h-9 w-9 rounded-full bg-[#1CB7BE]/10 hover:bg-[#1CB7BE]/20 text-[#1CB7BE] border border-[#1CB7BE]/30"
+                className="h-9 w-9 rounded-full bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30"
             >
                 <User className="h-4 w-4" />
             </Button>
 
             {/* Popup menu - appears on click */}
             {isOpen && (
-                <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-xl border border-slate-200 py-2 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150">
                     <div className="px-3 py-2 border-b border-slate-100">
                         <p className="text-xs text-slate-500 uppercase tracking-wide font-semibold">Usuario</p>
                         <p className="text-sm font-medium text-slate-900 mt-0.5">{userName}</p>

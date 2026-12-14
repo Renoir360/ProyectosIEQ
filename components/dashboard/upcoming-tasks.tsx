@@ -40,13 +40,13 @@ export function UpcomingTasksList({ tasks }: { tasks: UpcomingTask[] }) {
         <div className="space-y-3">
             {tasks.map((task) => (
                 <Link key={task.id} href={`/projects/${task.project.id || '#'}`}>
-                    <div className="glass-card rounded-xl p-4 shadow-sm transition-all duration-300 hover:glass-card-hover group cursor-pointer border-none overflow-hidden hover:scale-[1.01]">
+                    <div className="glass-card rounded-xl p-4 shadow-sm transition duration-300 hover:glass-card-hover group cursor-pointer border-none overflow-hidden">
                         <div className="flex items-start justify-between gap-4">
                             <div className="space-y-1.5">
-                                <h3 className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#1CB7BE] transition-colors leading-none tracking-tight">
+                                <h3 className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-primary transition-colors leading-none tracking-tight">
                                     {task.title}
                                 </h3>
-                                <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-slate-400">
                                     <div className="flex items-center gap-1.5 px-2 py-0.5 bg-slate-500/10 rounded-full text-slate-500">
                                         <Folder className="h-3 w-3" />
                                         {task.project.name}
@@ -60,7 +60,7 @@ export function UpcomingTasksList({ tasks }: { tasks: UpcomingTask[] }) {
                                 </div>
                             </div>
                             <div className="text-right shrink-0">
-                                <Badge variant="outline" className={`${TASK_STATUS_BADGE_CLASS[task.status as TaskStatus]} border-none font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 shadow-sm`}>
+                                <Badge variant="outline" className={`${TASK_STATUS_BADGE_CLASS[task.status as TaskStatus]} border-none font-bold text-xs uppercase tracking-widest px-2.5 py-0.5 shadow-sm`}>
                                     {TASK_STATUS_LABEL[task.status as TaskStatus]}
                                 </Badge>
                                 <div className="mt-2.5 flex items-center justify-end gap-1.5 text-xs font-bold text-amber-600">

@@ -71,9 +71,9 @@ export function ProjectForm() {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="glass-card rounded-xl p-6 border border-white/20 shadow-lg space-y-6">
+            <div className="glass-card rounded-xl p-6 border shadow-lg space-y-6">
                 <div className="flex items-center gap-3">
-                    <div className="w-1 h-6 bg-[#1CB7BE] rounded-full shadow-[0_0_10px_rgba(28,183,190,0.5)]" />
+                    <div className="w-1 h-6 bg-primary rounded-full shadow-[0_0_10px_rgba(28,183,190,0.5)]" />
                     <h2 className="text-xl font-bold text-slate-800 tracking-tight">Información del Proyecto</h2>
                 </div>
 
@@ -87,7 +87,7 @@ export function ProjectForm() {
                             name="name"
                             required
                             placeholder="Ej: Red Hospitalaria 2026"
-                            className="bg-white/50 border-white/30 focus:border-[#1CB7BE] transition-all"
+                            className="bg-white/50 focus:border-primary transition"
                         />
                         {errors.name && <p className="text-red-500 text-xs mt-1 font-medium">{errors.name[0]}</p>}
                     </div>
@@ -101,7 +101,7 @@ export function ProjectForm() {
                             name="description"
                             rows={3}
                             placeholder="Detalles sobre el alcance y objetivos del proyecto..."
-                            className="bg-white/50 border-white/30 focus:border-[#1CB7BE] transition-all"
+                            className="bg-white/50 focus:border-primary transition"
                         />
                     </div>
 
@@ -115,7 +115,7 @@ export function ProjectForm() {
                             type="number"
                             step="0.01"
                             placeholder="0.00"
-                            className="bg-white/50 border-white/30 focus:border-[#1CB7BE] transition-all"
+                            className="bg-white/50 focus:border-primary transition"
                         />
                     </div>
 
@@ -124,7 +124,7 @@ export function ProjectForm() {
                             Estado Inicial <span className="text-red-500">*</span>
                         </Label>
                         <Select name="status" defaultValue="PLANIFICADO" required>
-                            <SelectTrigger className="bg-white/50 border-white/30 focus:border-[#1CB7BE] transition-all">
+                            <SelectTrigger className="bg-white/50 focus:border-primary transition">
                                 <SelectValue placeholder="Seleccionar estado" />
                             </SelectTrigger>
                             <SelectContent>
@@ -145,7 +145,7 @@ export function ProjectForm() {
                             id="startDate"
                             name="startDate"
                             type="date"
-                            className="bg-white/50 border-white/30 focus:border-[#1CB7BE] transition-all"
+                            className="bg-white/50 focus:border-primary transition"
                         />
                     </div>
 
@@ -157,7 +157,7 @@ export function ProjectForm() {
                             id="endDate"
                             name="endDate"
                             type="date"
-                            className="bg-white/50 border-white/30 focus:border-[#1CB7BE] transition-all"
+                            className="bg-white/50 focus:border-primary transition"
                         />
                     </div>
                 </div>
@@ -177,7 +177,7 @@ export function ProjectForm() {
                 <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 bg-[#1CB7BE] hover:bg-[#1CB7BE]/90 text-white font-bold"
+                    className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold"
                 >
                     {isSubmitting ? (
                         <>

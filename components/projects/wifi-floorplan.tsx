@@ -517,7 +517,7 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
     return (
         <div className="space-y-6">
             {/* Header / Selection */}
-            <div className="glass-card p-6 rounded-xl border bg-white/50 backdrop-blur-sm">
+            <div className="glass-card p-6 rounded-xl border backdrop-blur-sm">
                 <div className="flex justify-between mb-4 items-center flex-wrap gap-4">
                     <h3 className="text-2xl font-bold flex items-center gap-2 text-slate-800">
                         <Wifi className="h-6 w-6 text-teal-600" />
@@ -552,7 +552,7 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                             <motion.div
                                 key={fp.id}
                                 whileHover={{ scale: 1.02 }}
-                                className={`p-3 cursor-pointer rounded-lg border transition-all ${selectedId === fp.id ? 'ring-2 ring-teal-500 bg-teal-50/50' : 'bg-white hover:shadow-md'}`}
+                                className={`p-3 cursor-pointer rounded-lg border transition ${selectedId === fp.id ? 'ring-2 ring-teal-500 bg-teal-50/50' : 'bg-white hover:shadow-md'}`}
                                 onClick={() => { setSelectedId(fp.id); setZoomLevel(1) }}
                             >
                                 <div className="h-24 w-full overflow-hidden rounded mb-2 relative bg-slate-100">
@@ -560,7 +560,7 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                                     <img src={fp.imageUrl} alt={fp.name} className="w-full h-full object-cover" />
                                 </div>
                                 <h4 className="font-bold text-xs text-slate-800 truncate">{fp.name}</h4>
-                                <p className="text-[10px] text-teal-600 font-bold">{fp.accessPoints.length} APs colocados</p>
+                                <p className="text-xs text-teal-600 font-bold">{fp.accessPoints.length} APs colocados</p>
                             </motion.div>
                         ))}
                     </div>
@@ -682,7 +682,7 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                                             <button
                                                 type="button"
                                                 onClick={(e) => handleApClick(e, ap)}
-                                                className={`relative flex items-center justify-center rounded-full bg-white shadow-2xl border-4 transition-all hover:scale-110 ${isEditMode ? 'border-teal-500 animate-pulse' : (is5GHz ? 'border-blue-500' : 'border-yellow-500')}`}
+                                                className={`relative flex items-center justify-center rounded-full bg-white shadow-2xl border-4 transition ${isEditMode ? 'border-teal-500 animate-pulse' : (is5GHz ? 'border-blue-500' : 'border-yellow-500')}`}
                                                 style={{ width: 44, height: 44 }}
                                             >
                                                 <Wifi size={16} className={is5GHz ? 'text-blue-600' : 'text-yellow-600'} />
@@ -692,8 +692,8 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                                             </button>
 
                                             {!isEditMode && (
-                                                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-3 bg-slate-900/95 text-white px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all pointer-events-none min-w-[200px] z-50">
-                                                    <div className="font-bold text-[#1CB7BE] mb-0.5">{ap.name}</div>
+                                                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-3 bg-slate-900/95 text-white px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md opacity-0 group-hover:opacity-100 transition pointer-events-none min-w-[200px] z-50">
+                                                    <div className="font-bold text-primary mb-0.5">{ap.name}</div>
                                                     <div className="text-gray-300 text-xs mb-2 font-medium">{ap.model || 'RG-RAP2260G'}</div>
                                                     <div className="flex gap-2 text-xs font-mono bg-slate-800 p-1.5 rounded items-center justify-center">
                                                         <span className={is5GHz ? 'text-blue-400 font-bold' : 'text-yellow-400 font-bold'}>{ap.band}</span>
@@ -701,7 +701,7 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                                                         <span>Ch.{ap.channel || 'Auto'}</span>
                                                     </div>
                                                     {ap.notes && (
-                                                        <div className="text-[10px] mt-2 pt-2 border-t border-slate-800 text-slate-400 italic">{ap.notes}</div>
+                                                        <div className="text-xs mt-2 pt-2 border-t border-slate-800 text-slate-400 italic">{ap.notes}</div>
                                                     )}
                                                     <div className="absolute top-full left-1/2 -translate-x-1/2 border-8 border-transparent border-t-slate-900/95" />
                                                 </div>
@@ -713,7 +713,7 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
 
                             {/* Legend */}
                             <div className="absolute bottom-4 right-4 glass-card px-4 py-3 rounded-xl shadow-xl space-y-2 text-xs border bg-white/95 backdrop-blur pointer-events-none select-none">
-                                <div className="font-bold text-slate-500 mb-1 uppercase tracking-wider text-[10px]">Frecuencias</div>
+                                <div className="font-bold text-slate-500 mb-1 uppercase tracking-wider text-xs">Frecuencias</div>
                                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-blue-500 rounded-full ring-2 ring-blue-200" />5GHz (Alta densidad)</div>
                                 <div className="flex items-center gap-2"><div className="w-3 h-3 bg-yellow-500 rounded-full ring-2 ring-yellow-200" />2.4GHz (Larga distancia)</div>
                             </div>
@@ -727,10 +727,10 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                                 <Info size={16} className="text-teal-600" />
                                 <h4 className="text-sm font-bold text-slate-700 uppercase tracking-wide">Resumen de Access Points</h4>
                                 <div className="flex gap-2 ml-auto">
-                                    <Badge variant="outline" className="text-[10px]">Total: {apSummary.total}</Badge>
-                                    <Badge variant="outline" className="text-[10px] text-slate-500">Plan: {apSummary.planificado}</Badge>
-                                    <Badge variant="outline" className="text-[10px] text-amber-600">Inst: {apSummary.instalado}</Badge>
-                                    <Badge variant="outline" className="text-[10px] text-green-600">Oper: {apSummary.operativo}</Badge>
+                                    <Badge variant="outline" className="text-xs">Total: {apSummary.total}</Badge>
+                                    <Badge variant="outline" className="text-xs text-slate-500">Plan: {apSummary.planificado}</Badge>
+                                    <Badge variant="outline" className="text-xs text-amber-600">Inst: {apSummary.instalado}</Badge>
+                                    <Badge variant="outline" className="text-xs text-green-600">Oper: {apSummary.operativo}</Badge>
                                 </div>
                             </div>
                             <div className="overflow-x-auto">
@@ -751,13 +751,13 @@ export function WifiFloorplan({ projectId, userRole }: WifiFloorplanProps) {
                                                 <td className="py-2 pr-4 font-medium">{ap.name}</td>
                                                 <td className="py-2 pr-4 text-xs text-slate-500">{ap.model || '-'}</td>
                                                 <td className="py-2 pr-4">
-                                                    <Badge variant="outline" className={`text-[10px] ${ap.band === '5GHz' ? 'text-blue-600 bg-blue-50' : 'text-yellow-600 bg-yellow-50'}`}>
+                                                    <Badge variant="outline" className={`text-xs ${ap.band === '5GHz' ? 'text-blue-600 bg-blue-50' : 'text-yellow-600 bg-yellow-50'}`}>
                                                         {ap.band || '-'}
                                                     </Badge>
                                                 </td>
                                                 <td className="py-2 pr-4 font-mono text-xs">{ap.channel || 'Auto'}</td>
                                                 <td className="py-2 pr-4">
-                                                    <Badge variant="outline" className={`text-[10px] capitalize ${
+                                                    <Badge variant="outline" className={`text-xs capitalize ${
                                                         ap.status === 'operativo' ? 'text-green-600 bg-green-50' :
                                                         ap.status === 'instalado' ? 'text-amber-600 bg-amber-50' :
                                                         'text-slate-500 bg-slate-50'

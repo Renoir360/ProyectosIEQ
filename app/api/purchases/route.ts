@@ -98,21 +98,6 @@ export async function POST(request: Request) {
             logError('error', auditErr)
         }
 
-        // Notificar a Presidencia si está en revisión
-        if (purchase.status === 'EN_REVISION') {
-            try {
-                const { sendPurchaseEmail } = await import('@/lib/email')
-                await sendPurchaseEmail(
-                    purchase,
-                    'PENDING_APPROVAL',
-                    'presidencia@clinicaieq.com',
-                    'Presidencia IEQ'
-                )
-            } catch (mailErr) {
-                logError('error', mailErr)
-            }
-        }
-
         return NextResponse.json(purchase, { status: 201 })
     } catch (error) {
         logError('PURCHASES_POST', error)

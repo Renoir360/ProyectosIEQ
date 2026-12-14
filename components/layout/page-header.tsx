@@ -1,7 +1,4 @@
-'use client'
-
-import { ReactNode } from 'react'
-import { MotionWrapper } from '@/components/ui/motion-wrapper'
+import type { ReactNode } from 'react'
 import { CompactUserMenu } from '@/components/ui/compact-user-menu'
 
 interface PageHeaderProps {
@@ -14,26 +11,18 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, subtitle, actions, userName }: PageHeaderProps) {
     return (
-        <MotionWrapper direction="down">
-            <div className="relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm rounded-2xl p-6 sm:p-8 mb-2">
-                <div className="absolute top-4 right-4 z-20">
-                    {userName && <CompactUserMenu userName={userName} />}
+        <header className="flex flex-col gap-4 border-b pb-4 md:flex-row md:items-end md:justify-between">
+            <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1">
+                    <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+                    {subtitle && <p className="max-w-2xl text-sm text-muted-foreground">{subtitle}</p>}
                 </div>
-
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div className="space-y-1 flex-1">
-                        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
-                            {title}
-                        </h1>
-                        {subtitle && (
-                            <p className="text-slate-600 dark:text-slate-400 font-semibold max-w-2xl leading-relaxed text-base sm:text-lg">
-                                {subtitle}
-                            </p>
-                        )}
-                    </div>
-                    {actions && <div className="flex flex-wrap gap-3 items-center">{actions}</div>}
-                </div>
+                <div className="md:hidden">{userName && <CompactUserMenu userName={userName} />}</div>
             </div>
-        </MotionWrapper>
+            <div className="flex flex-wrap items-center gap-2">
+                {actions}
+                <div className="hidden md:block">{userName && <CompactUserMenu userName={userName} />}</div>
+            </div>
+        </header>
     )
 }

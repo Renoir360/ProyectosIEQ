@@ -3,7 +3,6 @@
 import { useState, useEffect, useActionState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Loader2, Lock, Mail, Eye, EyeOff, ArrowRight } from 'lucide-react'
-import { AnimatePresence, motion } from 'framer-motion'
 
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -15,7 +14,6 @@ export default function LoginPage() {
     const { toast } = useToast()
     const [showPassword, setShowPassword] = useState(false)
     const [clientError, setClientError] = useState<string | null>(null)
-    const [rememberMe, setRememberMe] = useState(false)
     const [stats, setStats] = useState<LoginStats>({ activeProjects: 0, completedProjects: 0, progressPercentage: 0 })
 
     useEffect(() => {
@@ -44,46 +42,45 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="flex min-h-screen items-center justify-center p-4 bg-[#dce3ea]">
+        <div className="flex min-h-screen items-center justify-center p-4 bg-background">
             <div className="w-full max-w-4xl z-10">
                 <div className="w-full grid grid-cols-1 md:grid-cols-12 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xl">
 
                     {/* LEFT PANEL: Branding */}
-                    <div className="relative hidden md:flex md:col-span-5 flex-col justify-between overflow-hidden min-h-[520px] p-8 lg:p-10 bg-[#1CB7BE]">
+                    <div className="relative hidden md:flex md:col-span-5 flex-col justify-between overflow-hidden min-h-[520px] p-8 lg:p-10 bg-primary">
                         <div className="relative z-10">
                             <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full w-fit">
                                 <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+                                                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
                                 </span>
-                                <span className="text-[10px] text-white/90 font-bold tracking-wider uppercase">Sistema Activo</span>
+                                <span className="text-xs text-white/90 font-bold tracking-wider uppercase">Sistema Activo</span>
                             </div>
                         </div>
 
                         <div className="relative z-10 my-auto">
-                            <div className="bg-white text-[#1CB7BE] font-black text-sm px-3 py-1 rounded-lg tracking-wide w-fit mb-4">
+                            <div className="bg-white text-primary font-black text-sm px-3 py-1 rounded-lg tracking-wide w-fit mb-4">
                                 IEQ
                             </div>
                             <h1 className="text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight mb-3">
                                 Gestión de<br />Proyectos IT
                             </h1>
-                            <p className="text-sm text-white/80 leading-relaxed max-w-xs">
+                            <p className="text-sm text-white/90 leading-relaxed max-w-xs">
                                 Seguimiento de proyectos, aprobaciones de compras y despliegue de infraestructura tecnológica.
                             </p>
                         </div>
 
-                        <div className="relative z-10 flex gap-8 pt-4 border-t border-white/20">
+                        <div className="relative z-10 flex gap-8 pt-4 border-t">
                             <div>
                                 <div className="text-xl font-black text-white">{stats.activeProjects}</div>
-                                <div className="text-[10px] text-white/70 font-medium">Activos</div>
+                                <div className="text-xs text-white/90 font-medium">Activos</div>
                             </div>
                             <div>
                                 <div className="text-xl font-black text-white">{stats.completedProjects}</div>
-                                <div className="text-[10px] text-white/70 font-medium">Completados</div>
+                                <div className="text-xs text-white/90 font-medium">Completados</div>
                             </div>
                             <div>
                                 <div className="text-xl font-black text-white">{stats.progressPercentage}%</div>
-                                <div className="text-[10px] text-white/70 font-medium">Avance</div>
+                                <div className="text-xs text-white/90 font-medium">Avance</div>
                             </div>
                         </div>
                     </div>
@@ -93,7 +90,7 @@ export default function LoginPage() {
                         <div className="relative z-10 max-w-sm mx-auto w-full">
                             {/* Mobile logo */}
                             <div className="flex md:hidden items-center gap-2.5 mb-6">
-                                <span className="bg-[#1CB7BE] text-white font-black text-xs px-2 py-0.5 rounded-md">IEQ</span>
+                                <span className="bg-primary text-white font-black text-xs px-2 py-0.5 rounded-md">IEQ</span>
                                 <span className="text-sm font-bold text-slate-800">Clínica IEQ</span>
                             </div>
 
@@ -110,9 +107,9 @@ export default function LoginPage() {
                                     <div className="relative">
                                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                                         <input
-                                            id="email" name="email" type="email" required disabled={isPending}
+                                            id="email" name="email" type="email" autoComplete="username" spellCheck={false} required disabled={isPending}
                                             placeholder="usuario@clinicaieq.com"
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-[#1CB7BE] focus:ring-2 focus:ring-[#1CB7BE]/20 transition-all placeholder:text-slate-400"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition placeholder:text-slate-400"
                                         />
                                     </div>
                                 </div>
@@ -122,45 +119,28 @@ export default function LoginPage() {
                                     <div className="relative">
                                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                                         <input
-                                            id="password" name="password" type={showPassword ? 'text' : 'password'} required disabled={isPending}
+                                            id="password" name="password" autoComplete="current-password" type={showPassword ? 'text' : 'password'} required disabled={isPending}
                                             placeholder="••••••••••"
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 pl-10 pr-10 text-sm text-slate-900 outline-none focus:border-[#1CB7BE] focus:ring-2 focus:ring-[#1CB7BE]/20 transition-all placeholder:text-slate-400"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 pl-10 pr-10 text-sm text-slate-900 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition placeholder:text-slate-400"
                                         />
                                         <button type="button" disabled={isPending} onClick={() => setShowPassword(!showPassword)}
                                             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
-                                            aria-label="Mostrar contraseña">
+                                            aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}>
                                             {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
                                 </div>
 
-                                <div className="flex justify-between items-center pt-1">
-                                    <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-500"
-                                        onClick={() => setRememberMe(!rememberMe)}>
-                                        <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${rememberMe ? 'border-[#1CB7BE] bg-[#1CB7BE]/10' : 'border-slate-300 bg-white'}`}>
-                                            {rememberMe && <svg width="8" height="6" viewBox="0 0 9 7" fill="none"><path d="M1 3.5L3.2 6L8 1" stroke="#1CB7BE" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
-                                        </div>
-                                        Mantener activa
-                                    </label>
-                                </div>
+                                <p role="alert" aria-live="polite" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 empty:hidden">{clientError}</p>
 
-                                <AnimatePresence mode="wait">
-                                    {clientError && (
-                                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
-                                            className="bg-red-50 border border-red-200 rounded-lg p-3">
-                                            <p className="text-xs font-semibold text-red-600">{clientError}</p>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-
-                                <Button className="w-full bg-[#1CB7BE] hover:bg-[#177388] text-white font-bold h-11 text-sm shadow-sm transition-all rounded-lg cursor-pointer"
+                                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-11 text-sm shadow-sm transition rounded-lg cursor-pointer"
                                     type="submit" disabled={isPending}>
                                     {isPending ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Verificando...</>)
                                         : (<><ArrowRight className="mr-1.5 h-4 w-4" />Iniciar Sesión</>)}
                                 </Button>
                             </form>
 
-                            <div className="text-center mt-6 text-[10px] text-slate-400 border-t border-slate-100 pt-4">
+                            <div className="text-center mt-6 text-xs text-slate-500 border-t border-slate-100 pt-4">
                                 Sistemas &copy; 2026
                             </div>
                         </div>

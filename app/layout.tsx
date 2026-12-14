@@ -17,8 +17,6 @@ export const metadata: Metadata = {
   description: "Sistema de monitoreo y control de proyectos tecnológicos de Clínica IEQ.",
 };
 
-import { MotionWrapper } from "@/components/ui/motion-wrapper";
-
 import { Footer } from "@/components/layout/footer";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -35,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased relative min-h-screen flex flex-col transition-colors duration-300`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased relative min-h-screen flex flex-col`}
       >
         <ThemeProvider
           attribute="class"
@@ -45,11 +43,7 @@ export default function RootLayout({
         >
           <QueryProvider>
             <ErrorBoundary>
-              <main className="flex-1 relative z-10">
-                <MotionWrapper direction="none" duration={0.6}>
-                  {children}
-                </MotionWrapper>
-              </main>
+              <main id="contenido" className="flex-1 relative z-10">{children}</main>
             </ErrorBoundary>
             <Toaster />
             <Footer />

@@ -110,7 +110,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="glass-card rounded-xl p-6 border border-white/20 shadow-lg space-y-6">
+            <div className="glass-card rounded-xl p-6 border shadow-lg space-y-6">
                 <h2 className="text-xl font-bold text-slate-800">Información General</h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -123,7 +123,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             name="title"
                             required
                             placeholder="Ej: Switch WiFi6 para Piso Central"
-                            className="mt-2 bg-white/50 border-white/30"
+                            className="mt-2"
                         />
                         {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title}</p>}
                     </div>
@@ -133,7 +133,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             Tipo <span className="text-red-500">*</span>
                         </Label>
                         <Select name="type" required defaultValue="HARDWARE">
-                            <SelectTrigger className="mt-2 bg-white/50 border-white/30">
+                            <SelectTrigger className="mt-2">
                                 <SelectValue placeholder="Seleccionar tipo" />
                             </SelectTrigger>
                             <SelectContent>
@@ -151,7 +151,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             Urgencia <span className="text-red-500">*</span>
                         </Label>
                         <Select name="priority" required defaultValue="NORMAL">
-                            <SelectTrigger className="mt-2 bg-white/50 border-white/30">
+                            <SelectTrigger className="mt-2">
                                 <SelectValue placeholder="Seleccionar urgencia" />
                             </SelectTrigger>
                             <SelectContent>
@@ -168,7 +168,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             Proyecto (opcional)
                         </Label>
                         <Select name="projectId" onValueChange={(val) => setSelectedProjectId(val === 'NONE' ? null : val)}>
-                            <SelectTrigger className="mt-2 bg-white/50 border-white/30">
+                            <SelectTrigger className="mt-2">
                                 <SelectValue placeholder="Sin proyecto" />
                             </SelectTrigger>
                             <SelectContent>
@@ -188,7 +188,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                                 Vincular a Tarea (opcional)
                             </Label>
                             <Select name="taskId">
-                                <SelectTrigger className="mt-2 bg-white/50 border-white/30">
+                                <SelectTrigger className="mt-2">
                                     <SelectValue placeholder="Sin tarea (general del proyecto)" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -217,14 +217,14 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             min="0"
                             required
                             placeholder="500.00"
-                            className="mt-2 bg-white/50 border-white/30"
+                            className="mt-2"
                         />
                         {errors.estimatedAmount && <p className="text-red-500 text-sm mt-1">{errors.estimatedAmount}</p>}
                     </div>
                 </div>
             </div>
 
-            <div className="glass-card rounded-xl p-6 border border-white/20 shadow-lg space-y-6">
+            <div className="glass-card rounded-xl p-6 border shadow-lg space-y-6">
                 <h2 className="text-xl font-bold text-slate-800">Detalles del Proveedor</h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -236,7 +236,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             id="vendor"
                             name="vendor"
                             placeholder="Ej: TechStore Venezuela"
-                            className="mt-2 bg-white/50 border-white/30"
+                            className="mt-2"
                         />
                     </div>
 
@@ -262,7 +262,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                                             setPreviewUrl(null)
                                         }
                                     }}
-                                    className="bg-white/50 border-white/30"
+                                    className="bg-white/50"
                                 />
                                 {quotationFile && (
                                     <Button
@@ -283,7 +283,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             </div>
 
                             {previewUrl && quotationFile && (
-                                <div className="border border-white/30 rounded-lg p-4 bg-white/30">
+                                <div className="border rounded-lg p-4">
                                     <div className="flex items-center justify-between mb-2">
                                         <span className="text-sm font-semibold text-slate-700">
                                             Vista previa: {quotationFile.name}
@@ -294,7 +294,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                                     </div>
                                     <iframe
                                         src={previewUrl}
-                                        className="w-full h-96 rounded border border-white/20"
+                                        className="w-full h-96 rounded border"
                                         title="PDF Preview"
                                     />
                                 </div>
@@ -304,7 +304,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                 </div>
             </div>
 
-            <div className="glass-card rounded-xl p-6 border border-white/20 shadow-lg space-y-6">
+            <div className="glass-card rounded-xl p-6 border shadow-lg space-y-6">
                 <h2 className="text-xl font-bold text-slate-800">Descripción y Justificación</h2>
 
                 <div className="space-y-4">
@@ -318,7 +318,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             required
                             rows={4}
                             placeholder="Describe las especificaciones técnicas del producto o servicio..."
-                            className="mt-2 bg-white/50 border-white/30 resize-none"
+                            className="mt-2 resize-none"
                         />
                         {errors.description && <p className="text-red-500 text-sm mt-1">{errors.description}</p>}
                     </div>
@@ -333,7 +333,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                             required
                             rows={6}
                             placeholder="Explica por qué es necesaria esta compra, los beneficios esperados, y el impacto en el proyecto o área..."
-                            className="mt-2 bg-white/50 border-white/30 resize-none"
+                            className="mt-2 resize-none"
                         />
                         {errors.justification && <p className="text-red-500 text-sm mt-1">{errors.justification}</p>}
                     </div>
@@ -356,7 +356,7 @@ export function PurchaseForm({ projects }: PurchaseFormProps) {
                 <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-[#1CB7BE] hover:bg-[#1CB7BE]/90 text-white font-bold"
+                    className="bg-primary hover:bg-primary/90 text-white font-bold"
                 >
                     {isSubmitting ? (
                         <>

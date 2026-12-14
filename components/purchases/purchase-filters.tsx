@@ -46,12 +46,12 @@ export function PurchaseFilters({ projects }: PurchaseFiltersProps) {
     }, [searchParams, router])
 
     return (
-        <div className="glass-card rounded-xl p-4 border border-white/20 shadow-md">
+        <div className="glass-card rounded-xl p-4 border shadow-md">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                     <label className="text-sm font-semibold text-slate-700 mb-2 block">Tipo</label>
                     <Select value={currentType} onValueChange={(value) => updateFilter('type', value)}>
-                        <SelectTrigger className="bg-white/50 border-white/30">
+                        <SelectTrigger className="bg-white/50">
                             <SelectValue placeholder="Filtrar por tipo" />
                         </SelectTrigger>
                         <SelectContent>
@@ -67,7 +67,7 @@ export function PurchaseFilters({ projects }: PurchaseFiltersProps) {
                 <div>
                     <label className="text-sm font-semibold text-slate-700 mb-2 block">Estado</label>
                     <Select value={currentStatus} onValueChange={(value) => updateFilter('status', value)}>
-                        <SelectTrigger className="bg-white/50 border-white/30">
+                        <SelectTrigger className="bg-white/50">
                             <SelectValue placeholder="Filtrar por estado" />
                         </SelectTrigger>
                         <SelectContent>
@@ -83,7 +83,7 @@ export function PurchaseFilters({ projects }: PurchaseFiltersProps) {
                 <div>
                     <label className="text-sm font-semibold text-slate-700 mb-2 block">Proyecto</label>
                     <Select value={currentProject} onValueChange={(value) => updateFilter('projectId', value)}>
-                        <SelectTrigger className="bg-white/50 border-white/30">
+                        <SelectTrigger className="bg-white/50">
                             <SelectValue placeholder="Filtrar por proyecto" />
                         </SelectTrigger>
                         <SelectContent>

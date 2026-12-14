@@ -644,7 +644,7 @@ export function ExportPDFButton({ projectId, projectName }: ExportPDFButtonProps
         <button
             onClick={handleExport}
             disabled={loading}
-            className="btn-gradient-teal inline-flex items-center gap-2 px-6 py-3 text-white rounded-lg transition-all font-medium border-none shadow-md active:scale-95 disabled:bg-gray-400 disabled:transform-none"
+            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border bg-card px-4 text-sm font-medium transition-[background-color,transform] hover:bg-accent active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50"
         >
             {loading ? (
                 <>

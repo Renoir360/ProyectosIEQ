@@ -79,3 +79,40 @@ export const TASK_PRIORITY_COLOR: Record<TaskPriority, string> = {
     MEDIUM: "border-amber-500 text-amber-700 bg-amber-50",
     HIGH: "border-red-500 text-red-700 bg-red-50",
 }
+
+export const PURCHASE_STATUS_LABEL: Record<string, string> = {
+    BORRADOR: 'Borrador',
+    EN_REVISION: 'En revisión',
+    APROBADO: 'Aprobado',
+    RECHAZADO: 'Rechazado',
+    COMPRADO: 'Comprado',
+    RECIBIDO: 'Recibido',
+}
+
+export const PURCHASE_STATUS_COLOR: Record<string, string> = {
+    BORRADOR: 'bg-slate-100 text-slate-700 border-slate-300',
+    EN_REVISION: 'bg-amber-100 text-amber-800 border-amber-300',
+    APROBADO: 'bg-green-100 text-green-800 border-green-300',
+    RECHAZADO: 'bg-red-100 text-red-800 border-red-300',
+    COMPRADO: 'bg-blue-100 text-blue-800 border-blue-300',
+    RECIBIDO: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+}
+
+export const PURCHASE_PRIORITY_LABEL: Record<string, string> = {
+    NORMAL: 'Normal',
+    ALTA: 'Alta',
+    CRITICA: 'Crítica',
+}
+
+export const PURCHASE_PRIORITY_COLOR: Record<string, string> = {
+    NORMAL: 'bg-slate-50 text-slate-700 border-slate-300',
+    ALTA: 'bg-orange-50 text-orange-800 border-orange-300',
+    CRITICA: 'bg-red-50 text-red-800 border-red-300',
+}
+
+export const PURCHASE_TYPE_LABEL: Record<string, string> = {
+    HARDWARE: 'Hardware',
+    SOFTWARE: 'Software',
+    SERVICIO: 'Servicio',
+    LICENCIA: 'Licencia',
+}

@@ -108,21 +108,21 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         <div className="min-h-screen">
             <div className="p-6 space-y-6">
                 {/* Header Premium */}
-                <MotionWrapper direction="down">
-                    <div className="relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-slate-900 dark:text-slate-100 rounded-2xl p-8 mb-2">
+                <MotionWrapper>
+                    <header className="border-b pb-4">
                         <div className="flex flex-col md:flex-row gap-6 items-start">
                             <Link href="/projects">
-                                <Button variant="ghost" size="icon" className="glass-card hover:bg-white/20 text-slate-700 dark:text-slate-200">
+                                <Button variant="outline" size="icon" aria-label="Volver a proyectos">
                                     <ArrowLeft className="h-5 w-5" />
                                 </Button>
                             </Link>
 
                             <div className="flex-1 space-y-3">
                                 <div className="flex flex-wrap items-center gap-4">
-                                    <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">{project.name}</h1>
+                                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">{project.name}</h1>
                                     <ProjectStatusSelect projectId={project.id} initialStatus={project.status as ProjectStatus} userRole={user?.role} />
                                 </div>
-                                <p className="text-slate-600 dark:text-slate-400 font-medium text-lg max-w-3xl leading-relaxed">{project.description}</p>
+                                <p className="text-sm text-muted-foreground max-w-3xl">{project.description}</p>
                             </div>
 
                             <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -132,7 +132,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                 )}
                             </div>
                         </div>
-                    </div>
+                    </header>
                 </MotionWrapper>
 
                 {/* Stats */}
@@ -140,7 +140,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                     <div className="grid gap-4 md:grid-cols-4">
                         <div className="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
                             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-tight">Progreso</div>
-                            <div className="text-2xl font-bold text-[#1CB7BE]">{project.progress}%</div>
+                            <div className="text-2xl font-bold text-primary">{project.progress}%</div>
                         </div>
                         <div className="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
                             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-tight">Tareas Totales</div>
@@ -155,7 +155,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         <div className="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
                             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-tight">Fecha Inicio</div>
                             <div className="flex items-center gap-2 font-bold text-slate-700">
-                                <Calendar className="h-4 w-4 text-[#1CB7BE]" />
+                                <Calendar className="h-4 w-4 text-primary" />
                                 {new Date(project.createdAt).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })}
                             </div>
                         </div>
@@ -169,15 +169,15 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         <div className="flex items-center justify-between mb-4 gap-4">
                             <TabsList className="overflow-x-auto max-w-full flex-nowrap">
                                 <TabsTrigger value="areas">Por Áreas</TabsTrigger>
-                                <TabsTrigger value="kanban">📋 Tablero Kanban</TabsTrigger>
+                                <TabsTrigger value="kanban">Tablero Kanban</TabsTrigger>
                                 <TabsTrigger value="all">Todas las Tareas</TabsTrigger>
                                 <TabsTrigger value="purchases" className="gap-2">
                                     <ShoppingBag className="h-4 w-4" /> Compras
                                 </TabsTrigger>
                                 {user && (
                                     <>
-                                        <TabsTrigger value="wifi">📡 Plano WiFi 6</TabsTrigger>
-                                        <TabsTrigger value="audit">📜 Auditoría</TabsTrigger>
+                                        <TabsTrigger value="wifi">Plano WiFi 6</TabsTrigger>
+                                        <TabsTrigger value="audit">Auditoría</TabsTrigger>
                                     </>
                                 )}
                             </TabsList>
@@ -202,7 +202,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                         <AccordionTrigger className="hover:no-underline py-4">
                                             <div className="flex items-center justify-between w-full pr-4">
                                                 <span className="font-bold text-slate-800 dark:text-slate-200 tracking-tight">{area.name}</span>
-                                                <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest border-slate-300">
+                                                <Badge variant="outline" className="text-xs font-bold uppercase tracking-widest border-slate-300">
                                                     {area.tasks.length} tareas
                                                 </Badge>
                                             </div>
@@ -250,7 +250,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                     <WifiFloorplan projectId={project.id} userRole={user?.role} />
                                 </TabsContent>
                                 <TabsContent value="audit">
-                                    <div className="glass-card p-6 rounded-xl border bg-white/50 backdrop-blur-sm space-y-4">
+                                    <div className="glass-card p-6 rounded-xl border backdrop-blur-sm space-y-4">
                                         <div className="flex justify-between items-center mb-2">
                                             <h3 className="text-xl font-bold text-slate-800 flex items-center gap-2">
                                                 <span>Historial de Auditoría</span>
@@ -272,14 +272,14 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                                     <tbody className="divide-y divide-slate-100 text-slate-700">
                                                         {project.auditLogs.map((log: any) => (
                                                             <tr key={log.id} className="hover:bg-slate-50/50">
-                                                                <td className="py-2.5 font-mono text-[11px] text-slate-500">
+                                                                <td className="py-2.5 font-mono text-xs text-slate-500">
                                                                     {new Date(log.createdAt).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                                                                 </td>
                                                                 <td className="py-2.5 font-medium">
                                                                     {log.userName || log.userEmail || 'Sistema'}
                                                                 </td>
                                                                 <td className="py-2.5">
-                                                                    <Badge variant="outline" className="text-[10px] uppercase font-bold text-teal-600 bg-teal-50 border-teal-200">
+                                                                    <Badge variant="outline" className="text-xs uppercase font-bold text-teal-600 bg-teal-50 border-teal-200">
                                                                         {log.action.replace(/_/g, ' ')}
                                                                     </Badge>
                                                                 </td>

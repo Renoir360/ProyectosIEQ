@@ -35,14 +35,14 @@ const STATUS_LABELS: Record<string, { label: string, color: string }> = {
 export function ProjectTable({ projects }: { projects: Project[] }) {
     if (projects.length === 0) {
         return (
-            <div className="text-center py-12 glass-card rounded-xl border border-white/20">
+            <div className="text-center py-12 glass-card rounded-xl border">
                 <p className="text-slate-500 font-medium">No hay proyectos registrados.</p>
             </div>
         )
     }
 
     return (
-        <div className="glass-card rounded-xl overflow-hidden border border-white/20 shadow-xl">
+        <div className="glass-card rounded-xl overflow-hidden border shadow-xl">
             {/* Desktop Table (Hidden on Mobile) */}
             <div className="hidden md:block overflow-x-auto">
                 <Table>
@@ -64,7 +64,7 @@ export function ProjectTable({ projects }: { projects: Project[] }) {
                                     <div className="flex flex-col">
                                         <span className="font-bold text-slate-900 dark:text-slate-100">{project.name}</span>
                                         {project.startDate && (
-                                            <span className="text-[10px] text-slate-500 flex items-center gap-1">
+                                            <span className="text-xs text-slate-500 flex items-center gap-1">
                                                 <Calendar className="h-3 w-3" />
                                                 {new Date(project.startDate).toLocaleDateString()}
                                             </span>
@@ -81,7 +81,7 @@ export function ProjectTable({ projects }: { projects: Project[] }) {
                                 </TableCell>
                                 <TableCell>
                                     {project.budget ? (
-                                        <span className="font-bold text-[#1CB7BE] flex items-center">
+                                        <span className="font-bold text-primary flex items-center">
                                             <DollarSign className="h-3.5 w-3.5" />
                                             {project.budget.toLocaleString('es-ES', { minimumFractionDigits: 2 })}
                                         </span>
@@ -97,7 +97,7 @@ export function ProjectTable({ projects }: { projects: Project[] }) {
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
                                         <Link href={`/projects/${project.id}`}>
-                                            <Button variant="ghost" size="icon" className="h-8 w-8 text-[#1CB7BE] hover:bg-[#1CB7BE]/10">
+                                            <Button variant="ghost" size="icon" className="h-8 w-8 text-primary hover:bg-primary/10">
                                                 <Eye className="h-4 w-4" />
                                             </Button>
                                         </Link>
@@ -115,7 +115,7 @@ export function ProjectTable({ projects }: { projects: Project[] }) {
             {/* Mobile Cards (Hidden on MD+) */}
             <div className="md:hidden space-y-4 p-4">
                 {projects.map((project) => (
-                    <div key={project.id} className="glass-card p-4 border border-white/20 rounded-lg shadow-sm space-y-3">
+                    <div key={project.id} className="glass-card p-4 border rounded-lg shadow-sm space-y-3">
                         <div className="flex justify-between items-start">
                             <h3 className="font-bold text-slate-900 dark:text-slate-100">{project.name}</h3>
                             <Badge variant="outline" className={STATUS_LABELS[project.status]?.color || ''}>
@@ -125,20 +125,20 @@ export function ProjectTable({ projects }: { projects: Project[] }) {
                         <div className="space-y-1">
                             <div className="flex justify-between text-xs">
                                 <span className="text-slate-500">Progreso</span>
-                                <span className="font-bold text-[#1CB7BE]">{project.progress}%</span>
+                                <span className="font-bold text-primary">{project.progress}%</span>
                             </div>
                             <Progress value={project.progress} className="h-1.5" />
                         </div>
-                        <div className="flex justify-between items-center text-sm pt-2 border-t border-white/10">
+                        <div className="flex justify-between items-center text-sm pt-2 border-t">
                             <div>
                                 <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">Presupuesto</p>
-                                <p className="font-bold text-[#1CB7BE]">
+                                <p className="font-bold text-primary">
                                     ${project.budget?.toLocaleString() || '---'}
                                 </p>
                             </div>
                             <div className="flex gap-2">
                                 <Link href={`/projects/${project.id}`}>
-                                    <Button variant="outline" size="sm" className="h-8 border-[#1CB7BE] text-[#1CB7BE]">
+                                    <Button variant="outline" size="sm" className="h-8 border-primary text-primary">
                                         <Eye className="h-4 w-4 mr-1" /> Ver
                                     </Button>
                                 </Link>

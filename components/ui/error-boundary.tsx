@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component<Props, State> {
                     </div>
                     <Button
                         onClick={this.handleRetry}
-                        className="bg-[#1CB7BE] hover:bg-[#1CB7BE]/90 text-white font-bold gap-2"
+                        className="bg-primary hover:bg-primary/90 text-white font-bold gap-2"
                     >
                         <RefreshCcw className="h-4 w-4" />
                         Reintentar

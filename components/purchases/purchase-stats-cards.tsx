@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'next/navigation'
+import { formatMoney } from '@/lib/format'
 import { Skeleton } from '@/components/ui/skeleton'
 
 export function PurchaseStatsCards() {
@@ -24,7 +25,7 @@ export function PurchaseStatsCards() {
         return (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {[1, 2, 3, 4].map((i) => (
-                    <Card key={i} className="glass-card border-white/20">
+                    <Card key={i} className="glass-card">
                         <CardHeader className="pb-3">
                             <Skeleton className="h-4 w-24" />
                         </CardHeader>
@@ -45,7 +46,7 @@ export function PurchaseStatsCards() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Total Compras 2026 */}
-            <Card className="glass-card border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Card className="glass-card shadow-lg hover:shadow-xl transition duration-300">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-semibold text-slate-600">
                         Total Compras
@@ -53,8 +54,8 @@ export function PurchaseStatsCards() {
                 </CardHeader>
                 <CardContent>
                     <div className="space-y-1">
-                        <p className="text-3xl font-bold text-[#1CB7BE]">
-                            ${data.totalAmount.toFixed(2)}
+                        <p className="text-3xl font-bold text-primary">
+                            {formatMoney(data.totalAmount)}
                         </p>
                         <p className="text-sm text-slate-500">
                             {data.total} {data.total === 1 ? 'solicitud' : 'solicitudes'}
@@ -64,7 +65,7 @@ export function PurchaseStatsCards() {
             </Card>
 
             {/* Pendientes */}
-            <Card className="glass-card border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Card className="glass-card shadow-lg hover:shadow-xl transition duration-300">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-semibold text-slate-600">
                         Pendientes
@@ -86,7 +87,7 @@ export function PurchaseStatsCards() {
             </Card>
 
             {/* Completadas */}
-            <Card className="glass-card border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+            <Card className="glass-card shadow-lg hover:shadow-xl transition duration-300">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-sm font-semibold text-slate-600">
                         Completadas

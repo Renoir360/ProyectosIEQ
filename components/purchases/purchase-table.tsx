@@ -4,10 +4,16 @@ import { useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { ExternalLink, Eye, Pencil, MessageCircle } from 'lucide-react'
+import { ExternalLink, Eye, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { PurchaseStatusDialog } from './purchase-status-dialog'
 import { PurchaseDetailsDialog } from './purchase-details-dialog'
+import { purchaseActions } from '@/lib/purchase-rules'
+import { formatMoney, formatDate } from '@/lib/format'
+import {
+    PURCHASE_PRIORITY_COLOR, PURCHASE_PRIORITY_LABEL,
+    PURCHASE_STATUS_COLOR, PURCHASE_STATUS_LABEL, PURCHASE_TYPE_LABEL,
+} from '@/lib/status'
 
 type PurchaseRequest = {
     id: string
@@ -30,44 +36,13 @@ type PurchaseTableProps = {
     userRole?: string
 }
 
-const STATUS_COLORS = {
-    BORRADOR: 'bg-gray-500/10 text-gray-700 border-gray-300',
-    EN_REVISION: 'bg-yellow-500/10 text-yellow-700 border-yellow-300',
-    APROBADO: 'bg-green-500/10 text-green-700 border-green-300',
-    RECHAZADO: 'bg-red-500/10 text-red-700 border-red-300',
-    COMPRADO: 'bg-blue-500/10 text-blue-700 border-blue-300',
-    RECIBIDO: 'bg-emerald-500/10 text-emerald-700 border-emerald-300',
-}
-
-const STATUS_LABELS = {
-    BORRADOR: 'Pendiente',
-    EN_REVISION: 'En Revisión',
-    APROBADO: 'Aprobado',
-    RECHAZADO: 'Rechazado',
-    COMPRADO: 'Comprado',
-    RECIBIDO: 'Recibido',
-}
-
-const PRIORITY_COLORS = {
-    NORMAL: 'bg-slate-500/10 text-slate-700 border-slate-300',
-    ALTA: 'bg-orange-500/10 text-orange-700 border-orange-300',
-    CRITICA: 'bg-red-500/10 text-red-700 border-red-300',
-}
-
-const TYPE_LABELS = {
-    HARDWARE: 'Hardware',
-    SOFTWARE: 'Software',
-    SERVICIO: 'Servicio',
-    LICENCIA: 'Licencia',
-}
-
 export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
     const [selectedPurchase, setSelectedPurchase] = useState<PurchaseRequest | null>(null)
     const [isDialogOpen, setIsDialogOpen] = useState(false)
     const [isDetailsOpen, setIsDetailsOpen] = useState(false)
 
     const shareOnWhatsApp = (purchase: PurchaseRequest) => {
-        const amount = new Intl.NumberFormat('es-US', { style: 'currency', currency: 'USD' }).format(purchase.estimatedAmount)
+        const amount = formatMoney(purchase.estimatedAmount)
         const projectName = purchase.project?.name || 'Global'
         const link = `https://proyectos-ieq.vercel.app/compras`
         
@@ -101,21 +76,38 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
         setSelectedPurchase(null)
     }
 
+    // Muestra el siguiente paso que este rol puede dar sobre la solicitud
+    const renderAction = (purchase: PurchaseRequest, className?: string) => {
+        const [first, ...rest] = purchaseActions(userRole, purchase.status)
+        if (!first) return null
+        const label = rest.length > 0 && first.to === 'APROBADO' ? 'Revisar' : first.label
+        return (
+            <Button
+                size="sm"
+                variant={first.tone === 'primary' ? 'default' : 'outline'}
+                className={className}
+                onClick={() => handleEditStatus(purchase)}
+            >
+                {label}
+            </Button>
+        )
+    }
+
     if (purchases.length === 0) {
         return (
-            <div className="glass-card rounded-xl p-12 text-center border border-white/20">
+            <div className="glass-card rounded-xl p-12 text-center border">
                 <p className="text-slate-500 text-lg">No se encontraron solicitudes de compra.</p>
             </div>
         )
     }
 
     return (
-        <div className="glass-card rounded-xl overflow-hidden border border-white/20 shadow-lg">
+        <div className="glass-card rounded-xl overflow-hidden border shadow-lg">
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
                 <Table>
                     <TableHeader>
-                        <TableRow className="border-white/10 bg-white/5">
+                        <TableRow className="border-white/10">
                             <TableHead className="font-bold text-slate-700">#</TableHead>
                             <TableHead className="font-bold text-slate-700">Título</TableHead>
                             <TableHead className="font-bold text-slate-700">Tipo</TableHead>
@@ -129,38 +121,38 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                     </TableHeader>
                     <TableBody>
                         {purchases.map((purchase, idx) => (
-                            <TableRow key={purchase.id} className="border-white/10 hover:bg-white/5">
+                            <TableRow key={purchase.id} className="border-white/10">
                                 <TableCell className="font-medium text-slate-600">{idx + 1}</TableCell>
                                 <TableCell className="font-semibold text-slate-800 max-w-xs truncate">
                                     {purchase.title}
                                 </TableCell>
                                 <TableCell>
                                     <span className="text-sm text-slate-600">
-                                        {TYPE_LABELS[purchase.type as keyof typeof TYPE_LABELS]}
+                                        {PURCHASE_TYPE_LABEL[purchase.type]}
                                     </span>
                                 </TableCell>
-                                <TableCell className="font-bold text-[#1CB7BE]">
-                                    ${purchase.estimatedAmount.toFixed(2)}
+                                <TableCell className="font-bold text-primary">
+                                    {formatMoney(purchase.estimatedAmount)}
                                 </TableCell>
                                 <TableCell>
                                     <Badge
                                         variant="outline"
-                                        className={PRIORITY_COLORS[purchase.priority as keyof typeof PRIORITY_COLORS]}
+                                        className={PURCHASE_PRIORITY_COLOR[purchase.priority]}
                                     >
-                                        {purchase.priority}
+                                        {PURCHASE_PRIORITY_LABEL[purchase.priority]}
                                     </Badge>
                                 </TableCell>
                                 <TableCell>
                                     <Badge
                                         variant="outline"
-                                        className={STATUS_COLORS[purchase.status as keyof typeof STATUS_COLORS]}
+                                        className={PURCHASE_STATUS_COLOR[purchase.status]}
                                     >
-                                        {STATUS_LABELS[purchase.status as keyof typeof STATUS_LABELS] || purchase.status.replace('_', ' ')}
+                                        {PURCHASE_STATUS_LABEL[purchase.status]}
                                     </Badge>
                                 </TableCell>
                                 <TableCell className="text-sm text-slate-600">
                                     {purchase.project ? (
-                                        <Link href={`/projects/${purchase.project.id}`} className="hover:text-[#1CB7BE] transition-colors">
+                                        <Link href={`/projects/${purchase.project.id}`} className="hover:text-primary transition-colors">
                                             {purchase.project.name}
                                         </Link>
                                     ) : (
@@ -168,11 +160,7 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                     )}
                                 </TableCell>
                                 <TableCell className="text-sm text-slate-600">
-                                    {new Date(purchase.createdAt).toLocaleDateString('es-ES', {
-                                        day: '2-digit',
-                                        month: '2-digit',
-                                        year: '2-digit'
-                                    })}
+                                    {formatDate(purchase.createdAt)}
                                 </TableCell>
                                 <TableCell className="text-right">
                                     <div className="flex items-center justify-end gap-2">
@@ -181,8 +169,8 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                                 href={purchase.vendorLink}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-slate-500 hover:text-[#1CB7BE] transition-colors"
-                                                title="Ver cotización"
+                                                className="text-slate-500 hover:text-primary transition-colors"
+                                                title="Ver cotización" aria-label="Ver cotización"
                                             >
                                                 <ExternalLink className="h-4 w-4" />
                                             </a>
@@ -191,7 +179,7 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                             variant="ghost"
                                             size="sm"
                                             className="h-8 w-8 p-0"
-                                            title="Ver detalles"
+                                            title="Ver detalles" aria-label="Ver detalles"
                                             onClick={() => handleViewDetails(purchase)}
                                         >
                                             <Eye className="h-4 w-4" />
@@ -201,36 +189,13 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                             variant="ghost"
                                             size="sm"
                                             className="h-8 w-8 p-0 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
-                                            title="Compartir por WhatsApp"
+                                            title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp"
                                             onClick={() => shareOnWhatsApp(purchase)}
                                         >
                                             <MessageCircle className="h-4 w-4" />
                                         </Button>
 
-                                        {/* Actions based on Role */}
-                                        {userRole === 'SISTEMAS' && (
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="h-8 w-8 p-0"
-                                                title="Editar estado"
-                                                onClick={() => handleEditStatus(purchase)}
-                                            >
-                                                <Pencil className="h-4 w-4" />
-                                            </Button>
-                                        )}
-
-                                        {userRole === 'PRESIDENCIA' && (
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="h-8 w-8 p-0 text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-                                                title="Gestionar Solicitud"
-                                                onClick={() => handleEditStatus(purchase)}
-                                            >
-                                                <Pencil className="h-4 w-4" />
-                                            </Button>
-                                        )}
+                                        {renderAction(purchase)}
                                     </div>
                                 </TableCell>
                             </TableRow>
@@ -244,7 +209,7 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                 {purchases.map((purchase, idx) => (
                     <div
                         key={purchase.id}
-                        className="bg-white/5 rounded-lg p-4 border border-white/10 space-y-3"
+                        className="bg-white/5 rounded-lg p-4 border space-y-3"
                     >
                         <div className="flex items-start justify-between">
                             <div className="flex-1">
@@ -253,43 +218,41 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                 <div className="flex flex-wrap gap-2">
                                     <Badge
                                         variant="outline"
-                                        className={STATUS_COLORS[purchase.status as keyof typeof STATUS_COLORS]}
+                                        className={PURCHASE_STATUS_COLOR[purchase.status]}
                                     >
-                                        {STATUS_LABELS[purchase.status as keyof typeof STATUS_LABELS] || purchase.status.replace('_', ' ')}
+                                        {PURCHASE_STATUS_LABEL[purchase.status]}
                                     </Badge>
                                     <Badge
                                         variant="outline"
-                                        className={PRIORITY_COLORS[purchase.priority as keyof typeof PRIORITY_COLORS]}
+                                        className={PURCHASE_PRIORITY_COLOR[purchase.priority]}
                                     >
-                                        {purchase.priority}
+                                        {PURCHASE_PRIORITY_LABEL[purchase.priority]}
                                     </Badge>
                                 </div>
                             </div>
                             <div className="text-right">
-                                <div className="font-bold text-[#1CB7BE] text-lg">
-                                    ${purchase.estimatedAmount.toFixed(2)}
+                                <div className="font-bold text-primary text-lg">
+                                    {formatMoney(purchase.estimatedAmount)}
                                 </div>
                                 <div className="text-xs text-slate-500">
-                                    {TYPE_LABELS[purchase.type as keyof typeof TYPE_LABELS]}
+                                    {PURCHASE_TYPE_LABEL[purchase.type]}
                                 </div>
                             </div>
                         </div>
 
                         {purchase.project && (
                             <div className="text-sm text-slate-600">
-                                Proyecto: <Link href={`/projects/${purchase.project.id}`} className="text-[#1CB7BE] hover:underline">
+                                Proyecto: <Link href={`/projects/${purchase.project.id}`} className="text-primary hover:underline">
                                     {purchase.project.name}
                                 </Link>
                             </div>
                         )}
 
-                        <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                        {renderAction(purchase, 'w-full')}
+
+                        <div className="flex items-center justify-between pt-2 border-t">
                             <div className="text-xs text-slate-500">
-                                {new Date(purchase.createdAt).toLocaleDateString('es-ES', {
-                                    day: '2-digit',
-                                    month: '2-digit',
-                                    year: '2-digit'
-                                })}
+                                {formatDate(purchase.createdAt)}
                             </div>
                             <div className="flex gap-2">
                                 {purchase.vendorLink && (
@@ -297,7 +260,7 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                         href={purchase.vendorLink}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-slate-500 hover:text-[#1CB7BE]"
+                                        className="text-slate-500 hover:text-primary"
                                     >
                                         <ExternalLink className="h-4 w-4" />
                                     </a>
@@ -307,7 +270,7 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                     size="sm"
                                     className="h-8 w-8 p-0 text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                                     onClick={() => shareOnWhatsApp(purchase)}
-                                    title="Compartir por WhatsApp"
+                                    title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp"
                                 >
                                     <MessageCircle className="h-4 w-4" />
                                 </Button>
@@ -316,18 +279,9 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
                                     size="sm"
                                     className="h-8 w-8 p-0"
                                     onClick={() => handleViewDetails(purchase)}
-                                    title="Ver detalles"
+                                    title="Ver detalles" aria-label="Ver detalles"
                                 >
                                     <Eye className="h-4 w-4" />
-                                </Button>
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    className="h-8 w-8 p-0"
-                                    onClick={() => handleEditStatus(purchase)}
-                                    title="Editar estado"
-                                >
-                                    <Pencil className="h-4 w-4" />
                                 </Button>
                             </div>
                         </div>
@@ -338,9 +292,8 @@ export function PurchaseTable({ purchases, userRole }: PurchaseTableProps) {
             {/* Status Change Dialog */}
             {selectedPurchase && (
                 <PurchaseStatusDialog
-                    purchaseId={selectedPurchase.id}
-                    currentStatus={selectedPurchase.status}
-                    title={selectedPurchase.title}
+                    purchase={selectedPurchase}
+                    userRole={userRole}
                     isOpen={isDialogOpen}
                     onClose={handleCloseDialog}
                 />

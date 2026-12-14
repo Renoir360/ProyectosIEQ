@@ -75,7 +75,7 @@ export function CreateTaskDialog({ projectId, areas }: CreateTaskDialogProps) {
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button className="btn-gradient-teal text-white px-6 py-3 rounded-lg font-medium border-none">
+                <Button>
                     <Plus className="h-4 w-4 mr-2" />
                     Nueva Tarea
                 </Button>

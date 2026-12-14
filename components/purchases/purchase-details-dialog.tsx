@@ -6,6 +6,11 @@ import { Separator } from '@/components/ui/separator'
 import { ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { formatMoney, formatDateTime } from '@/lib/format'
+import {
+    PURCHASE_PRIORITY_COLOR, PURCHASE_PRIORITY_LABEL,
+    PURCHASE_STATUS_COLOR, PURCHASE_STATUS_LABEL, PURCHASE_TYPE_LABEL,
+} from '@/lib/status'
 
 type PurchaseDetailsDialogProps = {
     purchase: {
@@ -25,37 +30,6 @@ type PurchaseDetailsDialogProps = {
     }
     isOpen: boolean
     onClose: () => void
-}
-
-const STATUS_COLORS = {
-    BORRADOR: 'bg-gray-500/10 text-gray-700 border-gray-300',
-    EN_REVISION: 'bg-yellow-500/10 text-yellow-700 border-yellow-300',
-    APROBADO: 'bg-green-500/10 text-green-700 border-green-300',
-    RECHAZADO: 'bg-red-500/10 text-red-700 border-red-300',
-    COMPRADO: 'bg-blue-500/10 text-blue-700 border-blue-300',
-    RECIBIDO: 'bg-emerald-500/10 text-emerald-700 border-emerald-300',
-}
-
-const STATUS_LABELS = {
-    BORRADOR: 'Pendiente',
-    EN_REVISION: 'En Revisión',
-    APROBADO: 'Aprobado',
-    RECHAZADO: 'Rechazado',
-    COMPRADO: 'Comprado',
-    RECIBIDO: 'Recibido',
-}
-
-const PRIORITY_COLORS = {
-    NORMAL: 'bg-slate-500/10 text-slate-700 border-slate-300',
-    ALTA: 'bg-orange-500/10 text-orange-700 border-orange-300',
-    CRITICA: 'bg-red-500/10 text-red-700 border-red-300',
-}
-
-const TYPE_LABELS = {
-    HARDWARE: 'Hardware',
-    SOFTWARE: 'Software',
-    SERVICIO: 'Servicio',
-    LICENCIA: 'Licencia',
 }
 
 export function PurchaseDetailsDialog({ purchase, isOpen, onClose }: PurchaseDetailsDialogProps) {
@@ -78,24 +52,24 @@ export function PurchaseDetailsDialog({ purchase, isOpen, onClose }: PurchaseDet
                             <p className="text-xs text-slate-500 mb-1">Estado</p>
                             <Badge
                                 variant="outline"
-                                className={STATUS_COLORS[purchase.status as keyof typeof STATUS_COLORS]}
+                                className={PURCHASE_STATUS_COLOR[purchase.status]}
                             >
-                                {STATUS_LABELS[purchase.status as keyof typeof STATUS_LABELS] || purchase.status.replace('_', ' ')}
+                                {PURCHASE_STATUS_LABEL[purchase.status]}
                             </Badge>
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 mb-1">Urgencia</p>
                             <Badge
                                 variant="outline"
-                                className={PRIORITY_COLORS[purchase.priority as keyof typeof PRIORITY_COLORS]}
+                                className={PURCHASE_PRIORITY_COLOR[purchase.priority]}
                             >
-                                {purchase.priority}
+                                {PURCHASE_PRIORITY_LABEL[purchase.priority]}
                             </Badge>
                         </div>
                         <div>
                             <p className="text-xs text-slate-500 mb-1">Tipo</p>
                             <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-300">
-                                {TYPE_LABELS[purchase.type as keyof typeof TYPE_LABELS]}
+                                {PURCHASE_TYPE_LABEL[purchase.type]}
                             </Badge>
                         </div>
                     </div>
@@ -106,8 +80,8 @@ export function PurchaseDetailsDialog({ purchase, isOpen, onClose }: PurchaseDet
                     <div className="grid grid-cols-2 gap-4">
                         <div>
                             <p className="text-sm font-semibold text-slate-700 mb-1">Monto Estimado</p>
-                            <p className="text-2xl font-bold text-[#1CB7BE]">
-                                ${purchase.estimatedAmount.toFixed(2)}
+                            <p className="text-2xl font-bold text-primary">
+                                {formatMoney(purchase.estimatedAmount)}
                             </p>
                         </div>
                         {purchase.vendor && (
@@ -123,7 +97,7 @@ export function PurchaseDetailsDialog({ purchase, isOpen, onClose }: PurchaseDet
                             <p className="text-sm font-semibold text-slate-700 mb-1">Proyecto Vinculado</p>
                             <Link
                                 href={`/projects/${purchase.project.id}`}
-                                className="text-[#1CB7BE] hover:underline font-medium"
+                                className="text-primary hover:underline font-medium"
                             >
                                 {purchase.project.name}
                             </Link>
@@ -162,7 +136,7 @@ export function PurchaseDetailsDialog({ purchase, isOpen, onClose }: PurchaseDet
                             <a
                                 href={purchase.vendorLink!}
                                 download={`cotizacion-${purchase.id}.pdf`}
-                                className="inline-flex items-center gap-2 mt-2 text-sm text-[#1CB7BE] hover:underline"
+                                className="inline-flex items-center gap-2 mt-2 text-sm text-primary hover:underline"
                             >
                                 <ExternalLink className="h-4 w-4" />
                                 Descargar PDF
@@ -177,25 +151,13 @@ export function PurchaseDetailsDialog({ purchase, isOpen, onClose }: PurchaseDet
                         <div>
                             <p className="text-slate-500">Creado</p>
                             <p className="text-slate-700 font-medium">
-                                {new Date(purchase.createdAt).toLocaleDateString('es-ES', {
-                                    day: '2-digit',
-                                    month: 'long',
-                                    year: 'numeric',
-                                    hour: '2-digit',
-                                    minute: '2-digit'
-                                })}
+                                {formatDateTime(purchase.createdAt)}
                             </p>
                         </div>
                         <div>
                             <p className="text-slate-500">Última actualización</p>
                             <p className="text-slate-700 font-medium">
-                                {new Date(purchase.updatedAt).toLocaleDateString('es-ES', {
-                                    day: '2-digit',
-                                    month: 'long',
-                                    year: 'numeric',
-                                    hour: '2-digit',
-                                    minute: '2-digit'
-                                })}
+                                {formatDateTime(purchase.updatedAt)}
                             </p>
                         </div>
                     </div>

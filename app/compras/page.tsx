@@ -60,20 +60,20 @@ export default async function ComprasPage({
     return (
         <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 min-h-screen">
             <PageHeader
-                title={<>Solicitudes de <span className="text-[#1CB7BE]">Compra</span></>}
+                title={<>Solicitudes de <span className="text-primary">Compra</span></>}
                 subtitle="Gestión de solicitudes de compra para el Departamento de Sistemas IEQ."
                 userName={user?.name || 'Usuario'}
                 userRole={user?.role}
                 actions={
                     <>
                         <Link href="/dashboard">
-                            <Button variant="outline" className="border-slate-200 hover:bg-slate-50 text-slate-700 font-bold transition-all">
+                            <Button variant="outline" className="border-slate-200 hover:bg-slate-50 text-slate-700 font-bold transition">
                                 <Home className="mr-2 h-4 w-4" /> Dashboard
                             </Button>
                         </Link>
                         {user?.role === 'SISTEMAS' && (
                             <Link href="/compras/nueva">
-                                <Button className="bg-[#1CB7BE] hover:bg-[#177388] text-white font-bold shadow-sm">
+                                <Button className="bg-primary hover:bg-primary/90 text-white font-bold shadow-sm">
                                     <Plus className="mr-2 h-4 w-4" /> Nueva Solicitud
                                 </Button>
                             </Link>

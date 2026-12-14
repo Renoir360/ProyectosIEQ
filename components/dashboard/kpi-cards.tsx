@@ -42,12 +42,12 @@ function StatCard({ title, value, subtext, icon: Icon, tooltip, href }: { title:
                                 </TooltipContent>
                             </Tooltip>
                         </TooltipProvider>
-                        <Icon className={`h-5 w-5 ${href ? 'text-[#1CB7BE] group-hover:scale-110 transition-transform' : 'text-slate-400'}`} />
+                        <Icon className={`h-5 w-5 ${href ? 'text-primary transition-transform' : 'text-slate-400'}`} />
                     </div>
                 </div>
                 <div className="relative z-10 pointer-events-none">
                     <div className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">{value}</div>
-                    <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 mt-1 uppercase tracking-wider">{subtext}</p>
+                    <p className="text-xs font-bold text-slate-600 dark:text-slate-400 mt-1 uppercase tracking-wider">{subtext}</p>
                 </div>
             </div>
         </StaggerItem>

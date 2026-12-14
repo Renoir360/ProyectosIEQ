@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import prisma from '@/lib/db'
 import { updatePurchaseRequestSchema } from '@/lib/validators'
 import { getCurrentUser, denyUnless } from '@/lib/auth'
+import { purchaseActions, isPurchaseEditable } from '@/lib/purchase-rules'
 
 export const dynamic = 'force-dynamic'
 
@@ -54,49 +55,52 @@ export async function PATCH(
             return NextResponse.json(result.error.flatten(), { status: 400 })
         }
 
-        const updateData = { ...result.data }
-
-        // Obtener estado original antes de actualizar para auditoría y comparación
         const currentPurchase = await prisma.purchaseRequest.findUnique({
             where: { id },
-            select: { status: true, title: true, projectId: true, estimatedAmount: true, justification: true }
+            select: { status: true, title: true }
         })
 
         if (!currentPurchase) {
             return new NextResponse('Purchase request not found', { status: 404 })
         }
 
-        // RBAC Logic
-        if (user.role !== 'SISTEMAS') {
-            if (user.role === 'PRESIDENCIA') {
-                // Check if only updating status and optional rejection comments
-                const allowedKeys = ['status', 'rejectionComments']
-                const keys = Object.keys(updateData)
-                const hasUnauthorizedKeys = keys.some(key => !allowedKeys.includes(key))
+        const { status: nextStatus, rejectionComments, ...fields } = result.data
+        const changesStatus = !!nextStatus && nextStatus !== currentPurchase.status
 
-                if (hasUnauthorizedKeys) {
-                    return new NextResponse("Forbidden: Presidencia can only update status", { status: 403 })
-                }
-            } else {
-                return new NextResponse("Forbidden", { status: 403 })
+        if (Object.keys(fields).length > 0) {
+            if (user.role !== 'SISTEMAS') {
+                return NextResponse.json({ error: 'Solo Sistemas puede editar la solicitud' }, { status: 403 })
+            }
+            if (!isPurchaseEditable(currentPurchase.status)) {
+                return NextResponse.json({ error: 'La solicitud ya fue enviada y no se puede editar' }, { status: 409 })
             }
         }
 
-        // If status is being changed to APROBADO, automatically clear the PDF link
-        if (updateData.status === 'APROBADO') {
-            updateData.vendorLink = null
+        if (changesStatus && !purchaseActions(user.role, currentPurchase.status).some(a => a.to === nextStatus)) {
+            return NextResponse.json({ error: 'Tu rol no puede hacer este cambio de estado' }, { status: 403 })
         }
 
+        if (changesStatus && nextStatus === 'RECHAZADO' && !rejectionComments?.trim()) {
+            return NextResponse.json({ error: 'Indica el motivo del rechazo' }, { status: 400 })
+        }
+
+        const comment = nextStatus === 'RECHAZADO' ? rejectionComments!.trim() : null
+
+        // El filtro por estado evita que dos personas decidan sobre la misma solicitud a la vez
         const purchase = await prisma.purchaseRequest.update({
-            where: { id },
+            where: { id, status: currentPurchase.status },
             data: {
-                ...updateData,
-                ...(updateData.status && updateData.status !== currentPurchase.status && {
+                ...fields,
+                ...(changesStatus && {
+                    status: nextStatus,
+                    rejectionComments: comment,
+                    // Al aprobar se descarta el PDF adjunto para liberar espacio
+                    ...(nextStatus === 'APROBADO' && { vendorLink: null }),
                     decisions: {
                         create: {
                             fromStatus: currentPurchase.status,
-                            toStatus: updateData.status,
-                            comment: updateData.rejectionComments,
+                            toStatus: nextStatus,
+                            comment,
                             userName: user.name,
                         },
                     },
@@ -107,16 +111,23 @@ export async function PATCH(
                     select: { id: true, name: true }
                 }
             }
+        }).catch((error: { code?: string }) => {
+            if (error.code === 'P2025') return null
+            throw error
         })
+
+        if (!purchase) {
+            return NextResponse.json({ error: 'La solicitud cambió mientras la revisabas. Actualiza la página.' }, { status: 409 })
+        }
 
         // Registrar auditoría
         try {
             const { logAuditEvent } = await import('@/lib/audit')
-            if (updateData.status && updateData.status !== currentPurchase.status) {
+            if (changesStatus) {
                 await logAuditEvent(
                     purchase.projectId,
                     'CAMBIO_ESTADO_COMPRA',
-                    `Se cambió el estado de la compra "${currentPurchase.title}" de "${currentPurchase.status}" a "${updateData.status}" por ${user.name}`
+                    `Se cambió el estado de la compra "${currentPurchase.title}" de "${currentPurchase.status}" a "${nextStatus}" por ${user.name}`
                 )
             } else {
                 await logAuditEvent(
@@ -129,28 +140,25 @@ export async function PATCH(
             logError('error', auditErr)
         }
 
-        // Notificar a Sistemas si Presidencia aprobó o rechazó la compra
-        if (user.role === 'PRESIDENCIA' && updateData.status && updateData.status !== currentPurchase.status) {
-            const type = updateData.status === 'APROBADO' ? 'APPROVED' : (updateData.status === 'RECHAZADO' ? 'REJECTED' : null)
-            if (type) {
-                try {
-                    const { sendPurchaseEmail } = await import('@/lib/email')
-                    await sendPurchaseEmail(
-                        {
-                            id: purchase.id,
-                            title: purchase.title,
-                            estimatedAmount: purchase.estimatedAmount,
-                            justification: purchase.justification,
-                            project: purchase.project,
-                            rejectionComments: purchase.rejectionComments
-                        },
-                        type,
-                        'sistemas@clinicaieq.com',
-                        'Sistemas IEQ'
-                    )
-                } catch (mailErr) {
-                    logError('error', mailErr)
-                }
+        // Aviso por correo: a Presidencia cuando hay algo que decidir, a Sistemas con la decisión
+        const emailType = !changesStatus ? null
+            : nextStatus === 'EN_REVISION' && user.role === 'SISTEMAS' ? 'PENDING_APPROVAL' as const
+            : nextStatus === 'APROBADO' ? 'APPROVED' as const
+            : nextStatus === 'RECHAZADO' ? 'REJECTED' as const
+            : null
+
+        if (emailType) {
+            try {
+                const { sendPurchaseEmail } = await import('@/lib/email')
+                const toPresidencia = emailType === 'PENDING_APPROVAL'
+                await sendPurchaseEmail(
+                    purchase,
+                    emailType,
+                    toPresidencia ? 'presidencia@clinicaieq.com' : 'sistemas@clinicaieq.com',
+                    toPresidencia ? 'Presidencia IEQ' : 'Sistemas IEQ'
+                )
+            } catch (mailErr) {
+                logError('error', mailErr)
             }
         }
 

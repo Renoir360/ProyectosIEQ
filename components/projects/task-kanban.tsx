@@ -120,14 +120,14 @@ export function TaskKanban({ tasks: initialTasks, areas = [], userRole }: TaskKa
                         key={col.status}
                         onDragOver={onDragOver}
                         onDrop={(e) => onDrop(e, col.status)}
-                        className={`flex flex-col h-full min-h-[500px] p-4 rounded-2xl border ${col.bg} ${col.border} ${col.glow} shadow-lg backdrop-blur-md transition-all duration-300`}
+                        className={`flex flex-col h-full min-h-[500px] p-4 rounded-2xl border ${col.bg} ${col.border} ${col.glow} shadow-lg backdrop-blur-md transition duration-300`}
                     >
-                        <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
+                        <div className="flex items-center justify-between mb-4 pb-2 border-b">
                             <span className="font-bold text-sm text-slate-800 dark:text-slate-200 uppercase tracking-widest flex items-center gap-2">
                                 <div className={`w-2 h-2 rounded-full ${col.status === 'DONE' ? 'bg-green-500' : col.status === 'IN_PROGRESS' ? 'bg-blue-500' : col.status === 'READY' ? 'bg-amber-500' : 'bg-slate-400'}`} />
                                 {col.label}
                             </span>
-                            <Badge variant="secondary" className="bg-white/30 dark:bg-slate-800/30 text-[10px] font-bold">
+                            <Badge variant="secondary" className="bg-white/30 dark:bg-slate-800/30 text-xs font-bold">
                                 {colTasks.length}
                             </Badge>
                         </div>
@@ -144,23 +144,23 @@ export function TaskKanban({ tasks: initialTasks, areas = [], userRole }: TaskKa
                                         draggable={userRole === 'SISTEMAS' && loadingId !== task.id}
                                         onDragStart={(e) => onDragStart(e, task.id)}
                                         onDragEnd={onDragEnd}
-                                        className={`glass-card p-4 rounded-xl border border-white/20 hover:border-[#1CB7BE]/50 transition-all cursor-grab active:cursor-grabbing hover:shadow-xl group relative select-none ${
+                                        className={`glass-card p-4 rounded-xl border hover:border-primary/50 transition cursor-grab active:cursor-grabbing hover:shadow-xl group relative select-none ${
                                             draggingId === task.id ? 'opacity-35 scale-95' : 'opacity-100'
                                         } ${loadingId === task.id ? 'pointer-events-none' : ''}`}
                                     >
                                         <div className="flex items-center justify-between mb-2">
-                                            <Badge variant="outline" className={`${TASK_PRIORITY_COLOR[task.priority]} text-[9px] px-2 py-0 border-none`}>
+                                            <Badge variant="outline" className={`${TASK_PRIORITY_COLOR[task.priority]} text-xs px-2 py-0 border-none`}>
                                                 {TASK_PRIORITY_LABEL[task.priority]}
                                             </Badge>
                                             {task.responsible && (
-                                                <div className="text-[10px] font-semibold text-slate-500 flex items-center gap-1">
-                                                    <User size={10} className="text-[#1CB7BE]" />
+                                                <div className="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                                                    <User size={10} className="text-primary" />
                                                     {task.responsible.split(' ')[0]}
                                                 </div>
                                             )}
                                         </div>
 
-                                        <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-[#1CB7BE] transition-colors leading-tight mb-1">
+                                        <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors leading-tight mb-1">
                                             {task.title}
                                         </h4>
                                         {task.summary && (
@@ -169,9 +169,9 @@ export function TaskKanban({ tasks: initialTasks, areas = [], userRole }: TaskKa
                                             </p>
                                         )}
 
-                                        <div className="flex items-center justify-between pt-2 border-t border-slate-200/40 dark:border-slate-800/40 text-[10px] text-slate-400 font-medium">
+                                        <div className="flex items-center justify-between pt-2 border-t border-slate-200/40 dark:border-slate-800/40 text-xs text-slate-400 font-medium">
                                             <div className="flex items-center gap-1">
-                                                <Calendar size={10} className="text-[#1CB7BE]" />
+                                                <Calendar size={10} className="text-primary" />
                                                 {task.dueDate ? new Date(task.dueDate).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' }) : 'Sin fecha'}
                                             </div>
                                             <div className="flex items-center gap-2">
@@ -186,7 +186,7 @@ export function TaskKanban({ tasks: initialTasks, areas = [], userRole }: TaskKa
                                                         const next: Record<TaskStatus, TaskStatus> = { BACKLOG: 'READY', READY: 'IN_PROGRESS', IN_PROGRESS: 'DONE', DONE: 'DONE' }
                                                         handleStatusChange(task.id, next[col.status])
                                                     }}
-                                                    className="text-slate-600 hover:text-[#1CB7BE] p-0.5"
+                                                    className="text-slate-600 hover:text-primary p-0.5"
                                                     title="Avanzar"
                                                 >
                                                     <ArrowRight size={12} />
@@ -195,8 +195,8 @@ export function TaskKanban({ tasks: initialTasks, areas = [], userRole }: TaskKa
                                         )}
 
                                         {loadingId === task.id && (
-                                            <div className="absolute inset-0 bg-white/50 dark:bg-slate-950/50 rounded-xl flex items-center justify-center backdrop-blur-xs">
-                                                <Loader2 className="animate-spin text-[#1CB7BE] h-5 w-5" />
+                                            <div className="absolute inset-0 dark:bg-slate-950/50 rounded-xl flex items-center justify-center backdrop-blur-xs">
+                                                <Loader2 className="animate-spin text-primary h-5 w-5" />
                                             </div>
                                         )}
                                     </div>
