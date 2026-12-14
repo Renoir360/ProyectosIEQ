@@ -89,7 +89,19 @@ export async function PATCH(
 
         const purchase = await prisma.purchaseRequest.update({
             where: { id },
-            data: updateData,
+            data: {
+                ...updateData,
+                ...(updateData.status && updateData.status !== currentPurchase.status && {
+                    decisions: {
+                        create: {
+                            fromStatus: currentPurchase.status,
+                            toStatus: updateData.status,
+                            comment: updateData.rejectionComments,
+                            userName: user.name,
+                        },
+                    },
+                }),
+            },
             include: {
                 project: {
                     select: { id: true, name: true }

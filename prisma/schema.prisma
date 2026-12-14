@@ -57,21 +57,15 @@ enum PurchaseStatus {
   RECIBIDO
 }
 
-enum Department {
-  SISTEMAS
-  GLOBAL
-}
-
 model Project {
   id          String        @id @default(cuid())
   name        String        @unique
   description String?
-  budget      Float?
+  budget      Decimal?      @db.Decimal(14, 2)
   startDate   DateTime?
   endDate     DateTime?
   status      ProjectStatus @default(PLANIFICADO)
   progress    Int           @default(0)
-  department  Department    @default(SISTEMAS)
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   areas       Area[]
@@ -182,16 +176,17 @@ model PurchaseRequest {
   justification  String
   vendor         String?
   vendorLink     String?
-  estimatedAmount Float
+  estimatedAmount Decimal       @db.Decimal(14, 2)
   priority       PurchasePriority
   status         PurchaseStatus @default(BORRADOR)
   rejectionComments String?      @db.Text
-  department     Department     @default(SISTEMAS)
   taskId         String?
   task           Task?          @relation(fields: [taskId], references: [id], onDelete: SetNull)
   
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
+
+  decisions      PurchaseDecision[]
 
   @@index([status])
   @@index([createdAt])
@@ -209,7 +204,6 @@ model User {
   email        String   @unique
   passwordHash String
   role         UserRole      @default(SISTEMAS)
-  department   Department    @default(SISTEMAS)
   createdAt    DateTime      @default(now())
 
   @@map("users")
@@ -226,4 +220,20 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@map("audit_logs")
+}
+
+/// Historial de cada cambio de estado de una compra
+model PurchaseDecision {
+  id         String          @id @default(cuid())
+  purchaseId String
+  purchase   PurchaseRequest @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  fromStatus PurchaseStatus?
+  toStatus   PurchaseStatus
+  comment    String?         @db.Text
+  userEmail  String?
+  userName   String?
+  createdAt  DateTime        @default(now())
+
+  @@index([purchaseId, createdAt])
+  @@map("purchase_decisions")
 }

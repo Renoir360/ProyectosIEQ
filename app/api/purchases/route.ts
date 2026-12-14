@@ -75,7 +75,9 @@ export async function POST(request: Request) {
         const purchase = await prisma.purchaseRequest.create({
             data: {
                 ...result.data,
-                department: user.department as 'SISTEMAS' | 'GLOBAL'
+                decisions: {
+                    create: { toStatus: 'BORRADOR', userName: user.name },
+                },
             },
             include: {
                 project: {

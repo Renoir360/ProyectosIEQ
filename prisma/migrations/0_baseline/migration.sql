@@ -19,6 +19,12 @@ CREATE TYPE "PurchasePriority" AS ENUM ('NORMAL', 'ALTA', 'CRITICA');
 -- CreateEnum
 CREATE TYPE "PurchaseStatus" AS ENUM ('BORRADOR', 'EN_REVISION', 'APROBADO', 'RECHAZADO', 'COMPRADO', 'RECIBIDO');
 
+-- CreateEnum
+CREATE TYPE "Department" AS ENUM ('SISTEMAS', 'GLOBAL');
+
+-- CreateEnum
+CREATE TYPE "UserRole" AS ENUM ('SISTEMAS', 'PRESIDENCIA');
+
 -- CreateTable
 CREATE TABLE "projects" (
     "id" TEXT NOT NULL,
@@ -29,6 +35,7 @@ CREATE TABLE "projects" (
     "endDate" TIMESTAMP(3),
     "status" "ProjectStatus" NOT NULL DEFAULT 'PLANIFICADO',
     "progress" INTEGER NOT NULL DEFAULT 0,
+    "department" "Department" NOT NULL DEFAULT 'SISTEMAS',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -130,10 +137,38 @@ CREATE TABLE "PurchaseRequest" (
     "priority" "PurchasePriority" NOT NULL,
     "status" "PurchaseStatus" NOT NULL DEFAULT 'BORRADOR',
     "rejectionComments" TEXT,
+    "department" "Department" NOT NULL DEFAULT 'SISTEMAS',
+    "taskId" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "PurchaseRequest_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "users" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+    "role" "UserRole" NOT NULL DEFAULT 'SISTEMAS',
+    "department" "Department" NOT NULL DEFAULT 'SISTEMAS',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "audit_logs" (
+    "id" TEXT NOT NULL,
+    "action" TEXT NOT NULL,
+    "details" TEXT NOT NULL,
+    "userEmail" TEXT,
+    "userName" TEXT,
+    "projectId" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "audit_logs_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
@@ -143,7 +178,21 @@ CREATE UNIQUE INDEX "projects_name_key" ON "projects"("name");
 CREATE UNIQUE INDEX "Area_projectId_name_key" ON "Area"("projectId", "name");
 
 -- CreateIndex
+CREATE INDEX "Task_projectId_idx" ON "Task"("projectId");
+
+-- CreateIndex
+CREATE INDEX "Task_status_idx" ON "Task"("status");
+
+-- CreateIndex
+CREATE INDEX "Task_areaId_idx" ON "Task"("areaId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Task_projectId_title_key" ON "Task"("projectId", "title");
+
+-- CreateIndex
+CREATE INDEX "Evidence_taskId_idx" ON "Evidence"("taskId");
+
+-- CreateIndex
 
 -- CreateIndex
 CREATE INDEX "PurchaseRequest_status_idx" ON "PurchaseRequest"("status");
@@ -153,6 +202,9 @@ CREATE INDEX "PurchaseRequest_createdAt_idx" ON "PurchaseRequest"("createdAt");
 
 -- CreateIndex
 CREATE INDEX "PurchaseRequest_projectId_idx" ON "PurchaseRequest"("projectId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
 
 -- AddForeignKey
 ALTER TABLE "Area" ADD CONSTRAINT "Area_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -174,4 +226,10 @@ ALTER TABLE "AccessPointPlacement" ADD CONSTRAINT "AccessPointPlacement_floorpla
 
 -- AddForeignKey
 ALTER TABLE "PurchaseRequest" ADD CONSTRAINT "PurchaseRequest_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "PurchaseRequest" ADD CONSTRAINT "PurchaseRequest_taskId_fkey" FOREIGN KEY ("taskId") REFERENCES "Task"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "audit_logs" ADD CONSTRAINT "audit_logs_projectId_fkey" FOREIGN KEY ("projectId") REFERENCES "projects"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

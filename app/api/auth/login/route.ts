@@ -62,8 +62,7 @@ export async function POST(request: Request) {
             {
                 userId: user.id,
                 role: user.role,
-                name: user.name,
-                department: user.department
+                name: user.name
             },
             getJwtSecret(),
             { expiresIn: '7d' }

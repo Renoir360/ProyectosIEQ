@@ -174,7 +174,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                 <TabsTrigger value="purchases" className="gap-2">
                                     <ShoppingBag className="h-4 w-4" /> Compras
                                 </TabsTrigger>
-                                {(user?.department === 'SISTEMAS' || user?.role === 'PRESIDENCIA') && (
+                                {user && (
                                     <>
                                         <TabsTrigger value="wifi">📡 Plano WiFi 6</TabsTrigger>
                                         <TabsTrigger value="audit">📜 Auditoría</TabsTrigger>
@@ -244,7 +244,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                             </div>
                         </TabsContent>
 
-                        {(user?.department === 'SISTEMAS' || user?.role === 'PRESIDENCIA') && (
+                        {user && (
                             <>
                                 <TabsContent value="wifi">
                                     <WifiFloorplan projectId={project.id} userRole={user?.role} />

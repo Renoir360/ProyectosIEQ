@@ -36,7 +36,7 @@ export async function GET(request: Request) {
         ])
 
         const total = aggregate._count._all
-        const totalAmount = aggregate._sum.estimatedAmount || 0
+        const totalAmount = Number(aggregate._sum.estimatedAmount ?? 0)
         const pending = statusCounts.find(s => s.status === 'EN_REVISION')?._count._all || 0
         const approved = statusCounts
             .filter(s => ['APROBADO', 'COMPRADO', 'RECIBIDO'].includes(s.status))

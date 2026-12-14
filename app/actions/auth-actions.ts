@@ -41,7 +41,6 @@ export async function loginAction(
         userId: user.id,
         role: user.role,
         name: user.name,
-        department: user.department,
       },
       getJwtSecret(),
       { expiresIn: '7d' }

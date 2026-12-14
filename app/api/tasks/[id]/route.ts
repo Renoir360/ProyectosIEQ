@@ -32,7 +32,7 @@ export async function PATCH(
         let originalStatus = ''
         let originalTitle = ''
 
-        const updatedTask = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+        const updatedTask = await prisma.$transaction(async (tx) => {
             // 1. Get current task for JSON merge and validation
             const currentTask = await tx.task.findUnique({
                 where: { id },

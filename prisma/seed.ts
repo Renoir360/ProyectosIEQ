@@ -18,15 +18,12 @@ async function main() {
     const sistemasPassword = await bcrypt.hash(seedPassword('SEED_SISTEMAS_PASSWORD'), 12)
     await prisma.user.upsert({
         where: { email: 'sistemas@clinicaieq.com' },
-        update: {
-            department: 'SISTEMAS'
-        } as any,
+        update: {},
         create: {
             name: 'Sistemas IEQ',
             email: 'sistemas@clinicaieq.com',
             passwordHash: sistemasPassword,
-            role: 'SISTEMAS',
-            department: 'SISTEMAS'
+            role: 'SISTEMAS'
         } as any
     })
 
@@ -34,15 +31,12 @@ async function main() {
     const presidenciaPassword = await bcrypt.hash(seedPassword('SEED_PRESIDENCIA_PASSWORD'), 12)
     await prisma.user.upsert({
         where: { email: 'presidencia@clinicaieq.com' },
-        update: {
-            department: 'GLOBAL'
-        } as any,
+        update: {},
         create: {
             name: 'Presidencia IEQ',
             email: 'presidencia@clinicaieq.com',
             passwordHash: presidenciaPassword,
-            role: 'PRESIDENCIA',
-            department: 'GLOBAL'
+            role: 'PRESIDENCIA'
         } as any
     })
 
@@ -50,15 +44,12 @@ async function main() {
     const gerenciaPassword = await bcrypt.hash(seedPassword('SEED_GERENCIA_PASSWORD'), 12)
     await prisma.user.upsert({
         where: { email: 'gerencia_general@clinicaieq.com' },
-        update: {
-            department: 'GLOBAL'
-        } as any,
+        update: {},
         create: {
             name: 'Gerencia General IEQ',
             email: 'gerencia_general@clinicaieq.com',
             passwordHash: gerenciaPassword,
-            role: 'PRESIDENCIA',
-            department: 'GLOBAL'
+            role: 'PRESIDENCIA'
         } as any
     })
 
@@ -117,7 +108,6 @@ async function main() {
             description: 'Implementación de WiFi 6 en áreas críticas del hospital',
             status: ProjectStatus.EN_PROGRESO,
             progress: 35,
-            department: 'SISTEMAS',
         } as any
     })
 

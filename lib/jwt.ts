@@ -4,7 +4,6 @@ export type SessionUser = {
     userId: string
     role: 'SISTEMAS' | 'PRESIDENCIA'
     name?: string
-    department: string
 }
 
 export function getJwtSecret() {

@@ -11,7 +11,6 @@ const projectSchema = z.object({
     startDate: z.string().optional().nullable(),
     endDate: z.string().optional().nullable(),
     status: z.enum(['PLANIFICADO', 'EN_PROGRESO', 'PAUSADO', 'COMPLETADO']),
-    department: z.enum(['SISTEMAS', 'GLOBAL']).default('SISTEMAS'),
     progress: z.number().min(0).max(100).default(0)
 })
 
@@ -31,8 +30,6 @@ export async function POST(req: Request) {
                 ...validatedData,
                 startDate: validatedData.startDate ? new Date(validatedData.startDate) : null,
                 endDate: validatedData.endDate ? new Date(validatedData.endDate) : null,
-                // @ts-ignore
-                department: validatedData.department,
             }
         })
 

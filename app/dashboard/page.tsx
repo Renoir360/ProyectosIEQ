@@ -1,7 +1,6 @@
 import prisma from '@/lib/db'
 import { TASK_STATUS_LABEL } from '@/lib/status'
 import { getCurrentUser } from '@/lib/auth'
-import { getDepartmentWhere } from '@/lib/department'
 import { DashboardClient } from '../../components/dashboard/dashboard-client'
 
 const TaskStatus = {
@@ -118,7 +117,7 @@ async function getDashboardData(whereClause: Record<string, unknown>) {
 
 export default async function DashboardPage() {
     const user = await getCurrentUser()
-    const where = getDepartmentWhere()
+    const where = {}
     const initialData = await getDashboardData(where)
 
     return (

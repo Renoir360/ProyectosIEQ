@@ -30,7 +30,6 @@ export function ProjectForm() {
             startDate: formData.get('startDate') as string || null,
             endDate: formData.get('endDate') as string || null,
             status: formData.get('status') as string,
-            department: formData.get('department') as string,
             progress: 0,
         }
 
@@ -137,7 +136,6 @@ export function ProjectForm() {
                         </Select>
                     </div>
 
-                    <input type="hidden" name="department" value="SISTEMAS" />
 
                     <div>
                         <Label htmlFor="startDate" className="text-slate-700 font-semibold mb-2 block">

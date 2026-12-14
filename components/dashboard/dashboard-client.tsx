@@ -23,7 +23,6 @@ interface DashboardUser {
     userId: string
     role: string
     name?: string
-    department: string
 }
 
 interface DashboardData {
